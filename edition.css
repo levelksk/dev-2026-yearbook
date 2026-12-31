@@ -26,3 +26,12 @@
 @media(max-width:560px){.cover{grid-template-columns:minmax(0,1fr)}.issue-stage{padding:0 7px}.issue-art{margin:0 14px 14px;min-height:80px;gap:8px}.issue-art strong{font-size:clamp(2.15rem,9vw,3.1rem)}}
 @media(prefers-reduced-motion:no-preference){.issue:not([hidden]) .issue-copy{animation:unroll .27s ease-out}@keyframes unroll{from{opacity:.5;transform:translateX(-5px)}to{opacity:1;transform:none}}}
 .catalog-header{background:#39251e;color:#fff1d2;padding:24px 0 30px;border-bottom:3px solid #a76043}.catalog-header a,.catalog-header .folio{color:#f0cc91}.catalog-header .folio{margin-top:20px}.catalog-header h1{font:700 clamp(2rem,6vw,3.5rem)/1.2 var(--display);margin:0}.catalog-header p:last-child{margin-bottom:0}.count:focus{outline:2px solid var(--accent);outline-offset:4px}
+
+/* Spring edition: readable ink on pale paper; vermilion stays an accent. */
+:root{--paper:#fff7e8;--surface:#fffaf0;--ink:#412a21;--muted:#684634;--line:#d9b88d;--accent:#a02e28}
+.masthead,.catalog-header{color:var(--ink);border-bottom:4px solid #bb4937;background:radial-gradient(ellipse at 78% 33%,#fff6d9 0,transparent 57%),linear-gradient(105deg,#fff8e7 0%,#ffe9c9 61%,#fbdabc 100%)}
+.edition-bar{border-color:#cd9b6b}.masthead a,.catalog-header a,.masthead .folio,.catalog-header .folio,.kicker span,.hero-title em{color:var(--accent)}.cover .deck{color:#654131}.masthead a:focus-visible{outline-color:#a02e28}
+.masthead .start-reading,.read-primary{background:#a52d26;color:#fff8e9;border-radius:3px;box-shadow:0 2px 0 #7c231e}.masthead .start-reading:hover,.read-primary:hover{background:#85261e;color:#fff8e9}.cafe-scene{background:#c77d52;border-color:#a55c3d;box-shadow:0 12px 24px #864a292f}
+.couplet,.door-sign{background:#b52f28;border-color:#d39157;box-shadow:inset 0 0 0 2px #942d25,0 3px 8px #864a2933}.cafe-door figcaption{color:#774531}.cafe-door figcaption span{color:#a02e28}
+.issue-nav button[aria-pressed=true],.issue-art span:first-child{background:#a52d26;color:#fff7e8}.issue-nav button[aria-pressed=true]{border-color:#86241d}
+.issue{background:repeating-linear-gradient(0deg,transparent 0 27px,#78492008 28px 29px),linear-gradient(90deg,#efd8b1,#fff5df 9%,#fff8e9 62%,#f2dbb3)}
