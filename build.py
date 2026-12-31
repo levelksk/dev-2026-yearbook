@@ -19,12 +19,6 @@ def main():
     assert articles[27][2].endswith('15-ai-stories-later-some-honest-words-o9j')
     assert articles[84][2].endswith('after-the-thirty-six-stratagems-three-questions-gb1')
 
-    def story(n, heading, text, highlight):
-        when, title, url, *_ = articles[n]
-        return (f'<article class="milestone{ " lead" if highlight else ""}"><time datetime="{when}">{when[5:].replace("-", "/")}</time>'
-                f'<h3>{E(heading)}</h3><p>{E(text)}</p><a href="{E(url)}">读 DEV 原文 <span aria-hidden="true">↗</span>'
-                f'<span class="sr-only">：{E(title)}</span></a></article>')
-
     featured = [
         (1, '从一张账单开始', '五月，每跑一步测试就发一张截图。后来发现，网页结构里已经有大部分答案。', True),
         (27, '写完十五篇，回头看看', '最早是想把测试经验说清楚，后来写完了一组虚构故事。读者的一句评论，让我认出了自己一直想写的那种人。', True),
@@ -51,61 +45,102 @@ def main():
         (90, '回到现场', '又坐下来做手测', '写过 AI 自动化，也会亲自去点一遍。一张缺陷单很短，不代表找出问题没费功夫。', 'QA', '一张缺陷单 · 一次手测'),
         (93, '读者来稿', '翻到自己的文章就跳过', '我从第三杯的文章列表底部开始往回读。没洗的衣服、客满的咖啡馆，这些是别人用自己的名字发表的故事。', '客', '客稿回顾 · The Third Cup'),
     ]
+    def load(name):
+        return (ROOT / name).read_text(encoding='utf-8')
+
+    notes = {**json.loads(load('notes-01.json')), **json.loads(load('notes-52.json'))}
+    assert set(notes) == set(map(str, articles)) and all(notes.values())
+    def pair(en, zh, tag='span'):
+        return f'<{tag} data-zh="{E(zh)}">{E(en)}</{tag}>'
+
+    english = [
+        ('Field notes', 'It started with a bill', 'I was sending a screenshot to a model at every step. Often the answer was already there in the page structure.', 'USD · my monthly API bill'),
+        ('First series', 'Fifteen stories later', 'A reader put a name to the kind of person I was trying to write. Before each new story, I went back to that comment.', 'stories · AI, Ego & Regret'),
+        ('Halfway', 'A week off', 'Eighteen stories in, I ran out of steam. A short post got more attention than most of the series. I kept the series and gave up the late nights.', 'stories · halfway through the series'),
+        ('The ledger', 'Twenty-four cups on the shelf', 'I let the bartender take stock this time. He remembered the guests who sat quietly, too.', 'cups in a fictional ledger'),
+        ('New desk', 'The new guy, fifteen years in', 'My new team worked at a different pace. Before telling anyone how I’d do things, I wanted to understand why they did it their way.', 'weeks at a new job'),
+        ('Coffee break', 'What do you drink at work?', 'It took me a while to notice how much a coffee order could tell me about a character. Then I asked the readers what they drank.', 'coffees for six characters'),
+        ('Hands on', 'Back to manual testing', 'I build test automation. Today I clicked through the product myself. A short bug report can take a long time to earn.', 'one bug report · a day of manual testing'),
+        ('Guest posts', 'I skipped my own posts', 'I read the café’s guest posts from the bottom up. The laundry that had to wait. An API that knew when to turn people away. Their stories, in their words.', 'guest stories · The Third Cup'),
+    ]
+    headings = {
+        1:'It started with a bill', 27:'After fifteen stories', 72:'Starting over in QA',
+        90:'Back to manual testing', 93:'The posts I skipped', 36:'06 / A different kind of win',
+        44:'12 / A change of lead', 52:'18 / Taking a week off', 59:'24 / Counting cups',
+        71:'30 / A file nobody wrote', 84:'Epilogue / Three questions',
+        5:'Two phones, three platforms', 95:'A translator for reading DEV',
+        20:'Mark and the missing context', 63:'Six readers in the opening pages',
+        75:'Six regulars, six coffees', 94:'An ending of your own',
+    }
+    def story(n, heading, text, highlight=False):
+        when, title, url, *_ = articles[n]
+        return (f'<article class="milestone"><time datetime="{when}">{when[5:].replace("-", "/")}</time>'
+                f'{pair(headings[n],heading,"h3")}{pair(notes[str(n)],text,"p")}'
+                f'<a href="{E(url)}">{pair("Read on DEV ↗","读 DEV 原文 ↗")}<span class="sr-only">: {E(title)}</span></a></article>')
+
+    def path(items):
+        return ''.join(story(n, heading, articles[n][4]) for n,heading in items)
+
     tabs, pages = [], []
+    leaves = [(3,'Boating in Spring Water','春水泛舟'),(4,'The Stream of Wuling','武陵溪'),
+              (9,'Pleasure in a Mountain Brook','山溪清趣'),(12,'Shibiao Waiting for the Moon','士标待月'),
+              (7,'Landscape with Artist on a Bridge','桥上观山'),(6,'Traveling in Autumn Mountains','秋山行旅'),
+              (8,'Landscape after Mi Fei','仿米芾山水'),(11,'Snowy Landscape','雪景')]
+    cn_names = ['五月','六月','七月','八月','九月','十月','十一月','十二月']
+    en_names = ['May','June','July','August','September','October','November','December']
     for i,(n,tag,heading,desc,stamp,caption) in enumerate(months):
         m = f'{i+5:02}'
         when,title,url,*_ = articles[n]
-        assert when[5:7] == m, (m,title)
+        assert when[5:7] == m
         tally = sum(a[0][5:7] == m for a in articles.values())
-        cn = ('五','六','七','八','九','十','十一','十二')[i]
-        tabs.append(f'<button type="button" data-issue="{m}" aria-controls="issue-{m}" aria-pressed="false"><b>{cn}月</b><span>{E(tag)}</span></button>')
+        theme, title_en, line, unit = english[i]
+        leaf, art_en, art_zh = leaves[i]
+        acc = f'1955.37.{leaf}'
+        image = f'art/{acc}.webp'
+        assert (ROOT/image).is_file()
+        tabs.append(f'<button type="button" data-issue="{m}" aria-controls="issue-{m}" aria-pressed="false">{pair(en_names[i][:3],cn_names[i],"b")}{pair(theme,tag)}</button>')
         pages.append(f'<article class="issue" id="issue-{m}" data-issue-page="{m}"><div class="issue-copy">'
-                     f'<p class="issue-meta"><time datetime="{when}">{when.replace("-", ".")}</time> <span>{E(tag)}</span></p>'
-                     f'<h3>{E(heading)}</h3><p class="issue-deck">{E(desc)}</p><div class="issue-links">'
-                     f'<a class="read-primary" href="{E(url)}" title="{E(title)}">读这一篇 ↗</a>'
-                     f'<a class="month-link" href="catalog.html?month={m}" data-filter-month="{m}">翻本月 {tally} 篇 →</a></div></div>'
-                     f'<div class="issue-art tone-{i}"><span>{cn}月记</span><strong>{E(stamp)}</strong><span>{E(caption)}</span></div></article>')
+                     f'<p class="issue-meta"><time datetime="{when}">{when.replace("-", ".")}</time> · {pair(theme,tag)}</p>'
+                     f'{pair(title_en,heading,"h3")}<p class="issue-deck">{pair(line,desc)}</p><div class="issue-links">'
+                     f'<a class="read-primary" href="{E(url)}" title="{E(title)}">{pair("Read on DEV ↗","读这一篇 ↗")}</a>'
+                     f'<a class="month-link" href="catalog.html?month={m}" data-filter-month="{m}">{pair(f"All {tally} posts →",f"翻本月 {tally} 篇 →")}</a></div></div>'
+                     f'<figure class="leaf"><button class="enlarge" type="button" aria-haspopup="dialog" data-art="{acc}">'
+                     f'<img src="{image}" alt="{E(art_en)}" data-alt="{E(art_zh)}"><span aria-hidden="true">⤢</span>'
+                     f'<span class="sr-only" data-zh="放大画作">Enlarge painting</span></button>'
+                     f'<figcaption>{pair(art_en,art_zh)} · <a href="https://www.clevelandart.org/art/{acc}">CC0 ↗</a></figcaption></figure></article>')
 
-    series = {40565:'AI, Ego & Regret', 41202:'AI, Ego & the 36 Stratagems', 47249:'The Third Cup', 48859:'The Third Cup Events', 48409:'AI, Ego & The Art of War', 0:'未归入系列'}
-    def options(items):
-        return ''.join(f'<option value="{key}">{E(name)}</option>' for key,name in items)
-
+    categories = {'AI, Ego & Regret·小说':'AI, Ego & Regret · Fiction','三十六计·正篇':'36 Stratagems · Fiction','三十六计·预告／回看／后记':'36 Stratagems · Series notes','个人工作记录':'Work diaries','五月技术实践／Agent 观察':'QA & agent experiments','写作／出书':'Writing & publishing','孙子兵法·预告':'The Art of War · Preview','开放讨论':'Discussion','早期职场故事':'Workplace stories','独立文章':'Essays','第三杯·小说':'The Third Cup · Fiction','第三杯·技术／社区':'The Third Cup · Tech & community','第三杯·活动':'The Third Cup · Events'}
     def listing(n, item):
         date, title, url, group, note, cid, archived = item
-        classes = ' · '.join([group] + (['后台归档'] if archived else []))
+        classes = pair(categories[group]+(' · Archived' if archived else ''),group+(' · 后台归档' if archived else ''))
         return (f'<li class="entry" data-month="{date[5:7]}" data-series="{cid or 0}" data-summary="{int(url in summary_links)}">'
-                f'<div class="entry-meta"><time datetime="{date}">{date}</time> <span>{E(classes)}</span></div>'
-                f'<h3><a href="{E(url)}">{E(title)}</a></h3><p>{E(note)}</p></li>')
+                f'<div class="entry-meta"><time datetime="{date}">{date}</time> {classes}</div>'
+                f'<h3><a href="{E(url)}" lang="en">{E(title)}</a></h3>{pair(notes[str(n)],note,"p")}</li>')
 
-    substitutions = {
-        '{{WINDOW}}': (ROOT / 'window.svg').read_text(encoding='utf-8'),
-        '{{DESIGN}}': (ROOT / 'edition.css').read_text(encoding='utf-8'),
-        '{{ISSUE_JS}}': (ROOT / 'issue.js').read_text(encoding='utf-8'),
-        '{{ISSUE_TABS}}': ''.join(tabs),
-        '{{ISSUE_PAGES}}': ''.join(pages),
-        '{{FEATURED}}': ''.join(story(*x) for x in featured),
-        '{{CHECKPOINTS}}': ''.join(story(*x) for x in checkpoints),
-        '{{MONTHS}}': options((f'{m:02}',f'{m} 月') for m in range(5,13)),
-        '{{SERIES}}': options(series.items()),
-        '{{ENTRIES}}': '\n'.join(listing(n,row) for n,row in articles.items()),
-    }
-    def render(page):
-        for key, value in substitutions.items():
-            page = page.replace(key,value)
-        assert '{{' not in page
-        return page
-    page = (ROOT / 'layout.html').read_text(encoding='utf-8')
-    head, rest = page.split('</head>',1)
-    before, rest = rest.split('<section id="archive"',1)
-    listing, rest = ('<section id="archive"'+rest).split('</section>',1)
-    footer, script = rest.split('<script>',1)
-    catalog_script, issue_script = script.split('{{ISSUE_JS}}',1)
-    OUT.write_text(render(head+'</head>'+before+footer+'<script>\n"use strict";\n{{ISSUE_JS}}'+issue_script),encoding='utf-8')
-    catalog_head = head.replace('我在 DEV 的第一年 · 2026</title>', '文章索引 · 我在 DEV 的第一年</title>')
-    catalog = catalog_head + '''</head><body><header class="catalog-header"><div class="wrap"><a id="back-to-scroll" href="index.html#timeline">← 回到年卷</a><p class="folio">第三杯 · 二〇二六</p><h1>吧台索引</h1><p>找一篇文章，或只翻一个月。</p></div></header><main class="wrap">''' + listing + '</section>' + footer + '<script>' + catalog_script + '</script></body></html>'
-    (ROOT / 'catalog.html').write_text(render(catalog),encoding='utf-8')
-    print(f'Built {OUT.name}: {len(articles)} articles, {len(summary_links)} summaries, {len(featured)+len(checkpoints)} featured entries.')
-
+    series = {40565:'AI, Ego & Regret',41202:'AI, Ego & the 36 Stratagems',47249:'The Third Cup',48859:'The Third Cup Events',48409:'AI, Ego & The Art of War'}
+    def render(file, title, nav, hero, content, script, parts):
+        page = load('layout.html')
+        data = {'TITLE':title, 'NAV':nav, 'COVER':hero, 'CONTENT':load(content), 'COMMON':load('locale.js'), 'SCRIPT':load(script),
+                'DESIGN':load('edition.css')+'\n'+load('bilingual.css')+('\n'+load('seasons.css') if file=='index.html' else ''), **parts}
+        for key, value in data.items():
+            page = page.replace('{{'+key+'}}', value)
+        assert not re.search(r'\{\{[A-Z_]+\}\}',page)
+        (ROOT/file).write_text(page,encoding='utf-8')
+    render('index.html','My First Year on DEV · 2026',
+           '<a class="notes-link" href="#checkpoints" data-zh="连载手记">Series notes</a><a href="catalog.html" data-zh="文章索引 ↗">Index ↗</a>',
+           load('cover.html'),'scroll.html','issue.js',{
+               'WINDOW':load('window.svg'), 'ISSUE_TABS':''.join(tabs),'ISSUE_PAGES':''.join(pages),
+               'FEATURED':''.join(story(*x) for x in featured),'CHECKPOINTS':''.join(story(*x) for x in checkpoints),
+               'EARTH':path([(1,'从一张账单开始'),(5,'两台手机，三个端'),(90,'回去做手测'),(95,'做个读 DEV 的翻译器')]),
+               'PEOPLE':path([(20,'Mark 和丢失的上下文'),(63,'写在书前的六位读者'),(75,'六个常客，六杯咖啡'),(93,'翻到自己的文章就跳过'),(94,'如果你来写结局')])})
+    render('catalog.html','Article Index · My First Year on DEV',
+           '<a id="back-to-scroll" href="index.html#timeline" data-zh="← 回到年卷">← Scroll</a>',
+           '<div class="catalog-title"><p class="folio" data-zh="二〇二六 · 文章索引">2026 · THE INDEX</p><h1 data-zh="吧台索引">All 102 posts</h1></div>',
+           'catalog-layout.html','catalog.js',{
+               'MONTHS':''.join(f'<option value="{i+5:02}" data-zh="{cn_names[i]}">{name}</option>' for i,name in enumerate(en_names)),
+               'SERIES':''.join(f'<option value="{k}">{E(v)}</option>' for k,v in series.items())+'<option value="0" data-zh="未归入系列">Standalone</option>',
+               'ENTRIES':'\n'.join(listing(n,row) for n,row in articles.items())})
+    print('Built two bilingual pages with 102 entries and 19 retrospectives.')
 
 if __name__ == '__main__':
     main()

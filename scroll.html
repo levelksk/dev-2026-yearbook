@@ -1,0 +1,18 @@
+<section id="timeline" class="section">
+<div class="section-head"><div><p class="folio" data-zh="壹　 /　 五月至十二月">01　/　MAY — DECEMBER</p><h2 data-zh="一卷八折">Eight months, one scroll</h2></div><p class="intro" data-zh="选一条路读这一年。">Choose a way through the year.</p></div>
+<div class="paths" hidden>
+<button data-path="sky" type="button" aria-controls="sky-panel"><b lang="zh-CN">天</b><span data-zh="时序 · 逐月翻阅">Sky · The seasons</span></button>
+<button data-path="earth" type="button" aria-controls="earth"><b lang="zh-CN">地</b><span data-zh="现场 · 测试与工具">Earth · The workbench</span></button>
+<button data-path="people" type="button" aria-controls="people"><b lang="zh-CN">人</b><span data-zh="相遇 · 人物与读者">People · The café</span></button>
+</div>
+<div id="sky-panel" data-panel="sky"><p class="path-note" data-zh="五月入卷，一月一画。点月签换景，点画看全幅。">One painting for each month, starting in May. Choose a month, then tap the painting to see the full leaf.</p>
+<div id="issue-controls" hidden><div class="issue-nav" role="group" aria-label="Choose a month" data-label="选择月份">{{ISSUE_TABS}}</div></div>
+<div class="issue-footer" id="issue-footer" hidden><button id="issue-prev" type="button" data-zh="← 上一月">← Previous</button><span id="issue-status" role="status"></span><button id="issue-next" type="button" data-zh="下一月 →">Next →</button></div>
+<div class="issue-stage">{{ISSUE_PAGES}}</div>
+<p class="art-credit"><a href="https://www.clevelandart.org/art/1955.37" data-zh="查士标《四季山水图册》· 1684 年">Zha Shibiao · Album of Seasonal Landscapes, 1684</a> · <span data-zh="克利夫兰艺术博物馆 · CC0 公版。月份配图为年鉴选编。">The Cleveland Museum of Art · CC0. Month pairings are editorial choices.</span></p>
+<dialog id="painting" aria-labelledby="painting-title"><form method="dialog"><button data-zh="关闭 ×">Close ×</button></form><img alt=""><p id="painting-title"></p><a data-zh="查看博物馆原作 ↗">View the museum record ↗</a></dialog></div>
+<div id="earth" data-panel="earth"><p class="path-note" data-zh="换过工位，换过工具。有些事，还是得自己动手试一遍。">Different desks, different tools. Some things I still had to try for myself.</p><div class="nodes">{{EARTH}}</div></div>
+<div id="people" data-panel="people"><p class="path-note" data-zh="有些人住在小说里，有些人从评论区走来。最后一篇，我只读客人写的故事。">Some of these people live in fiction. Others found me in the comments. In the last post, I put my own writing aside and read theirs.</p><div class="nodes">{{PEOPLE}}</div></div>
+<a class="catalog-call" href="catalog.html" data-zh="翻看全部 102 篇 →">Browse all 102 posts →</a></section>
+<section id="route" class="section"><p class="folio" data-zh="贰　 /　 五站">02　/　FIVE STOPS</p><details><summary data-zh="五篇串起这一年">My year in five posts</summary><div class="nodes picks">{{FEATURED}}</div></details></section>
+<section id="checkpoints" class="section"><p class="folio" data-zh="叁　 /　 吧台账本">03　/　THE BARTENDER’S LEDGER</p><h2 data-zh="《三十六计》如何写完">Writing the 36 Stratagems</h2><p class="intro" data-zh="每写六篇就停下来回看。后来，连回顾本身也成了小说。">Every six stories, I stopped to look back. Eventually, even the check-ins became part of the fiction.</p><details open><summary data-zh="6 → 12 → 18 → 24 → 30 → 完结">6 → 12 → 18 → 24 → 30 → Epilogue</summary><div class="nodes sequence">{{CHECKPOINTS}}</div></details></section>

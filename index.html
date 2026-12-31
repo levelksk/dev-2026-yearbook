@@ -1,11 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en" data-season="spring">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我在 DEV 的第一年 · 2026</title>
-<style>
-:root{--ink:#39291f;--muted:#725745;--red:#a12d21;--gold:#bc8b50;--line:#decaab;--paper:#fffaf0;--song:Georgia,'Songti SC','Noto Serif CJK SC',SimSun,serif;--kai:KaiTi,STKaiti,'Kaiti SC',var(--song);color:var(--ink);background:var(--paper);font:16px/1.8 'Microsoft YaHei','PingFang SC',system-ui,sans-serif}
+<title>My First Year on DEV · 2026</title>
+<style>:root{--ink:#39291f;--muted:#725745;--red:#a12d21;--gold:#bc8b50;--line:#decaab;--paper:#fffaf0;--song:Georgia,'Songti SC','Noto Serif CJK SC',SimSun,serif;--kai:KaiTi,STKaiti,'Kaiti SC',var(--song);color:var(--ink);background:var(--paper);font:16px/1.8 'Microsoft YaHei','PingFang SC',system-ui,sans-serif}
 *{box-sizing:border-box}body,h1,h2,h3,p,figure,ol{margin:0}a{color:var(--red);text-underline-offset:.28em;text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button,a{touch-action:manipulation}button{background:none;border:0}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,.count:focus{outline:3px solid #26635b;outline-offset:3px}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.wrap{width:min(1152px,89%);margin:auto}
 .masthead,.catalog-header{background:radial-gradient(ellipse at 72% 60%,#fff9e1 0%,transparent 52%),linear-gradient(114deg,#fffaf0,#fff0d4 70%,#ffe4bd);border-top:5px solid var(--red);border-bottom:1px solid #d8ae74}
 .edition-bar,.brand,.edition-bar nav,.section-head,.issue-footer,.issue-links,.entry-meta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.edition-bar,.section-head,.issue-footer{justify-content:space-between}.edition-bar{min-height:71px;border-bottom:1px solid #cda26e99}.brand{font:700 1.18rem var(--song);gap:10px;letter-spacing:.1em}.brand b,.seal{display:inline-grid;place-items:center;color:#fff5d7;background:var(--red);border-radius:4px;outline:1px solid #fff2cd;outline-offset:-4px;transform:rotate(-4deg);letter-spacing:0;font-family:var(--kai)}.brand b{width:34px;height:35px}.brand small,.folio,figcaption,.entry-meta,.issue-meta,.count,.issue-footer span{color:var(--muted);font:500 .82rem/1.65 'Microsoft YaHei',system-ui,sans-serif;letter-spacing:.06em}.brand small,figcaption{font:600 .68rem Georgia,serif;letter-spacing:.18em}.edition-bar nav{gap:32px}.edition-bar a,.catalog-header a,.month-link,.milestone a{display:inline-flex;align-items:center;min-height:44px;font-size:.92rem;font-weight:600}.edition-bar a{color:#663827}
@@ -22,14 +21,109 @@ summary{cursor:pointer;min-height:44px;color:#863324}#route summary{color:var(--
 .cover h1{font-size:min(5.45vw,4.55rem)}.issue-copy h3,.section h2{text-wrap:balance}.seal{white-space:pre-line}.cover-copy h1 .seal{writing-mode:vertical-rl;display:inline-block;padding:.48em .3em;line-height:1.16;vertical-align:middle;letter-spacing:.08em}.cover-copy h1 .seal br{display:none}
 @media(max-width:680px){.cover h1{font-size:min(9.05vw,3.15rem)}.cover-copy h1 .seal{display:none}.issue-copy h3{font-size:clamp(1.3rem,6vw,1.75rem)}.issue-meta{letter-spacing:.02em}.issue-deck{line-height:1.78}.issue-footer{gap:3px}}
 
+html[lang=en] .zh,html[lang=zh-CN] .en{display:none}
+html[lang=en]{font-family:system-ui,sans-serif;line-height:1.65}
+html[lang=en] .cover h1{font-size:min(5.05vw,4.45rem);line-height:1.05;letter-spacing:-.055em}
+html[lang=en] .cover h1 br{display:block}.issue-stage{touch-action:pan-y pinch-zoom}
+html[lang=en] .deck{max-width:36ch;line-height:1.6;font-size:1.2rem}
+.cover-copy,.issue-copy,.cafe-door,.milestone{min-width:0}
+#language{border:1px solid #aa6545;min-height:44px;min-width:64px;border-radius:4px;color:var(--red);font-size:.88rem;padding:4px 12px}
+#language:hover,.paths button:hover,.season-picker button:hover{background:#f9e3c4}
+.couplet-note{margin-top:17px;max-width:39ch;font-size:.94rem;color:var(--muted)}
+.couplet-note summary{display:list-item;min-height:44px;line-height:1.5;padding:10px 0}
+.couplet-note .verse{border-left:2px solid var(--gold);margin:12px 0;padding-left:15px;letter-spacing:.18em;font:1.14rem/1.7 var(--kai);color:var(--red)}
+.season-picker,.paths{display:flex;align-items:stretch;justify-content:center;gap:6px;flex-wrap:wrap}
+.season-picker button,.paths button{display:flex;gap:7px;align-items:center;justify-content:center;min-height:44px;padding:5px 10px;border:1px solid transparent;border-radius:4px;color:#693f2b}
+.season-picker button{font:500 .86rem/1.2 system-ui,sans-serif}
+.season-picker i,.paths b{font:600 1.28rem var(--kai);color:var(--red)}
+.season-picker button[aria-pressed=true]{border-color:#b47146;background:#fff6e1;box-shadow:0 2px 0 #dabd8a}
+.paths{justify-content:flex-start;border-bottom:1px solid var(--line);padding:14px 0;gap:14px}
+.paths button{border-color:var(--line);font-size:.96rem;padding:9px 16px}
+.paths button[aria-pressed=true]{color:#fff6de;background:var(--red);border-color:var(--red)}
+.paths button[aria-pressed=true] b{color:#ffdf9e}
+.path-note{color:var(--muted);margin:16px 0;max-width:62ch}
+.catalog-call{display:inline-flex;min-height:44px;align-items:center;margin-top:16px;border-bottom:1px solid var(--gold);font-weight:600}
+#issue-footer{margin:0 0 20px;scroll-margin-top:16px}
+.issue{grid-template-columns:1.15fr 1fr;min-height:0}.leaf{padding:22px 30px 16px 0;min-width:0;text-align:center}
+.enlarge{display:block;position:relative;width:100%;padding:4px;background:#fff9e8;border:1px solid #b79160;box-shadow:0 4px 10px #693b201a;cursor:zoom-in}
+.enlarge img{display:block;width:100%;aspect-ratio:1.73;object-fit:cover;object-position:center}.enlarge span[aria-hidden]{position:absolute;right:8px;bottom:8px;background:#382318cf;color:#fff;padding:2px 8px;font-size:1.18rem}
+.leaf figcaption,.art-credit{font:400 .82rem/1.5 system-ui,sans-serif;letter-spacing:0;color:var(--muted);margin-top:8px}.art-credit{margin-top:21px}
+#painting{width:min(95vw,1070px);max-height:94vh;border:1px solid var(--gold);background:var(--paper);color:var(--ink);padding:12px 18px 18px;text-align:center}
+#painting::backdrop{background:#1f150ee0}#painting img{max-height:68vh;max-width:100%;display:block;margin:0 auto 8px}#painting form{text-align:right}#painting button{min-height:44px;color:var(--red)}
+@media(max-width:680px){.issue{display:flex;flex-direction:column;align-items:stretch}.leaf{order:-1;padding:16px 15px 0}.issue-copy{padding:12px 15px 22px}.leaf figcaption{font-size:.76rem}.enlarge img{aspect-ratio:1.9}.issue-nav{margin-bottom:10px}.path-note{font-size:.91rem;margin:10px 0}.issue-footer span{white-space:nowrap}}
+.catalog-title{padding:24px 0}.catalog-title h1{font:700 clamp(1.9rem,4vw,3rem) var(--song);margin:6px 0}
+.filters label,.entry-meta{letter-spacing:0}.issue-nav span{line-height:1.4}.issue-footer span{letter-spacing:0}.entry-meta span{font-size:.85rem}
+html[data-season=summer] .masthead{background:linear-gradient(110deg,#fffcf1,#eef7e5 60%,#d8f1df)}
+html[data-season=autumn] .masthead{background:linear-gradient(110deg,#fff6e4,#ffe1ae 75%,#ffd0a4)}
+html[data-season=winter] .masthead{background:linear-gradient(110deg,#fffbf0,#f4f5f1 60%,#d7e6ef)}
+@media(max-width:850px){.paths{gap:6px}.paths button{padding:8px}.season-picker button{padding:4px 6px}.edition-bar nav{gap:14px}}
+@media(max-width:680px){.notes-link{display:none!important}.brand{letter-spacing:0}.edition-bar nav{gap:10px}.edition-bar{gap:4px}.cover{gap:14px}.cover-copy .folio{letter-spacing:.09em}html[lang=en] .cover h1{font-size:clamp(2.15rem,9.9vw,3.45rem);line-height:1.12}html[lang=en] .deck{font-size:1.02rem;max-width:42ch}.couplet-note{margin-top:9px}.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.paths button{flex-direction:column;font-size:.8rem;line-height:1.3;padding:9px 3px}.season-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.season-picker button{flex-direction:column;font-size:.76rem;gap:2px}.season-picker i{font-size:1rem}.issue-art .mini-view{width:105px}.issue-art{display:grid;grid-template-columns:auto 1fr;gap:4px}.issue-art .mini-view{grid-row:1/3}.issue-art strong{font-size:1.8rem}.issue-footer button{padding:5px}.issue-footer span{font-size:.68rem}.issue-nav button{min-width:0}.issue-nav span{font-size:.7rem;overflow-wrap:anywhere}.filters .check{font-size:.79rem}.catalog-title{padding:12px 0}.issue-meta{font-size:.75rem}.catalog-call{margin-top:12px}}
+@media(max-width:360px){.brand{font-size:.92rem}.brand b{width:26px}#language{min-width:50px;padding:3px 7px}.issue-footer{justify-content:center}.issue-footer span{order:-1;flex-basis:100%;text-align:center}.issue-art .mini-view{width:80px}}
+
+/* Spring is also the standalone SVG fallback. */
+[data-season="summer"] #window-art .in-summer,
+[data-season="autumn"] #window-art .in-autumn,
+[data-season="winter"] #window-art .in-winter { display:inline }
+:is([data-season="summer"],[data-season="autumn"],[data-season="winter"]) #window-art .in-spring,
+:is([data-season="summer"],[data-season="autumn"]) #window-art .plum-flowers,
+[data-season="summer"] #window-art .plum-wood { display:none }
+
+[data-season="summer"] #window-art {
+  --wa-sky:#97ddd5; --wa-far:#99cbb1; --wa-mid:#60b494;
+  --wa-ridge:#297963; --wa-haze:#a0cd83; --wa-shore:#408661; --wa-water:#97d8c2;
+}
+[data-season="autumn"] #window-art {
+  --wa-sky:#ffba66; --wa-far:#f1b95e; --wa-mid:#df8844;
+  --wa-ridge:#9b4933; --wa-haze:#f1b653; --wa-shore:#b06033; --wa-water:#f6d290;
+}
+[data-season="winter"] #window-art {
+  --wa-sky:#a0c1d4; --wa-far:#94acbc; --wa-mid:#718da1;
+  --wa-ridge:#354e63; --wa-haze:#c4d8dc; --wa-shore:#435e70; --wa-water:#b1ccd4;
+}
+#window-art #sky stop:first-child { stop-color:var(--wa-sky,#ffd8a0) }
+#window-art #hill stop:first-child { stop-color:var(--wa-ridge,#547565) }
+#window-art #hill stop:last-child { stop-color:var(--wa-haze,#b6c6a9) }
+#window-art [fill="#d3bb93"] { fill:var(--wa-far,#d3bb93) }
+#window-art [fill="#a1b3a0"] { fill:var(--wa-mid,#a1b3a0) }
+#window-art [fill="#608270"] { fill:var(--wa-shore,#608270) }
+#window-art [fill="#dbe0c6"] { fill:var(--wa-water,#dbe0c6) }
+[data-season="winter"] #window-art #pine path[fill] { fill:#263f4c }
+
+@media (prefers-reduced-motion:no-preference) {
+  #window-art .coffee-steam path { animation:wa-wisp 3.6s ease-in-out infinite alternate }
+  #window-art .coffee-steam path + path { animation-delay:-2s; animation-duration:2.9s }
+  #window-art .willow-sway { transform-origin:165px 57px; animation:wa-sway 4s ease-in-out infinite alternate }
+  #window-art .dragonfly-hover { animation:wa-hover 3s ease-in-out infinite alternate }
+  #window-art .maple-drift { animation:wa-drift 5s ease-in-out infinite alternate }
+  #window-art .snowfall > * { animation:wa-snow 7s linear infinite; animation-delay:-2s }
+  #window-art .snowfall > :nth-child(even) { animation-delay:-5s; animation-duration:9s }
+  #window-art .snowfall > :nth-child(3n) { animation-delay:-1s; animation-duration:6s }
+  @keyframes wa-wisp { to { transform:translate(3px,-9px); opacity:.48 } }
+  @keyframes wa-sway { to { transform:rotate(-2deg) } }
+  @keyframes wa-hover { to { transform:translate(8px,-7px) } }
+  @keyframes wa-drift { to { transform:translate(-7px,11px) } }
+  @keyframes wa-snow {
+    0% { opacity:0; transform:translate(6px,-19px) }
+    25%,75% { opacity:1 }
+    100% { opacity:0; transform:translate(-6px,19px) }
+  }
+}
 </style>
 </head>
 <body>
 <header class="masthead"><div class="wrap">
-<div class="edition-bar"><div class="brand"><b>叁</b> 第三杯 <small>THE THIRD CUP</small></div><nav aria-label="年鉴目录"><a href="#checkpoints">连载手记</a><a href="catalog.html">文章索引 ↗</a></nav></div>
-<div class="cover"><div class="cover-copy"><p class="folio">许凌峰 · 二〇二六年卷</p><h1>我在 <em>DEV</em> 的<br>第一年<span class="seal" aria-hidden="true">年鉴</span></h1><p class="deck">五月，我写下第一篇测试笔记。<br>十二月，我翻到咖啡馆的文章列表，<br>遇到自己的文章，就跳过去。</p><a class="start-reading" href="#timeline">入座，展开年卷　↓</a></div>
-<figure class="cafe-door"><p class="door-sign">开卷有声</p><p class="couplet couplet-first">一盏咖啡听旧事</p><p class="couplet couplet-second">半开书卷见新章</p>
-<div class="cafe-scene"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 478" role="img" aria-label="窗边一杯热咖啡，窗外是远山、归舟和梅花。灯笼下挂着一串红鞭炮。">
+<div class="edition-bar"><div class="brand"><b lang="zh-CN">叁</b><span data-zh="第三杯">The Third Cup</span></div><nav><a class="notes-link" href="#checkpoints" data-zh="连载手记">Series notes</a><a href="catalog.html" data-zh="文章索引 ↗">Index ↗</a><button id="language" type="button" lang="zh-CN">中文</button></nav></div>
+<div class="cover"><div class="cover-copy">
+<p class="folio" data-zh="许凌峰 · 二〇二六年卷">XU LINGFENG · 2026</p>
+<h1><span class="en">My first year<br> on <em>DEV</em></span><span class="zh" lang="zh-CN">我在 <em>DEV</em> 的<br>第一年</span><span class="seal" lang="zh-CN" aria-hidden="true">年鉴</span></h1>
+<p class="deck" data-zh="五月，我从一张 API 账单写起。到了十二月，我翻着第三杯的文章列表，专挑别人写的故事读。">In May, I wrote about a $400 API bill. In December, I scrolled through the café’s posts and skipped every one I’d written myself.</p>
+<a class="start-reading" href="#timeline" data-zh="入座，展开年卷 ↓">Take a seat &amp; open the scroll ↓</a>
+<details class="couplet-note"><summary data-zh="读一读门上的春联">Read the couplet on the door</summary>
+<p data-zh="从右往左读。上联「一盏咖啡听旧事」，下联「半开书卷见新章」。横批「开卷有声」。">Start on the right, then read the left. The inscription above says, “Open the scroll and hear the voices.”</p>
+<p class="verse" lang="zh-CN">一盏咖啡听旧事<br>半开书卷见新章</p>
+<p class="en">Over a cup of coffee, listen to old stories.<br>Unroll the page a little, and a new chapter appears.</p></details></div>
+<figure class="cafe-door"><p class="door-sign" lang="zh-CN">开卷有声</p><p lang="zh-CN" class="couplet couplet-first">一盏咖啡听旧事</p><p lang="zh-CN" class="couplet couplet-second">半开书卷见新章</p>
+<div class="cafe-scene"><svg xmlns="http://www.w3.org/2000/svg" id="window-art" viewBox="0 0 600 478" role="img" aria-label="Steaming coffee and a scroll by a round window. Red lanterns frame a boat returning across the lake at sunset.">
 <defs>
  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffd8a0"/><stop offset=".55" stop-color="#fff3d8"/><stop offset="1" stop-color="#b9d0bd"/></linearGradient>
  <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#547565"/><stop offset="1" stop-color="#b6c6a9"/></linearGradient>
@@ -41,11 +135,38 @@ summary{cursor:pointer;min-height:44px;color:#863324}#route summary{color:var(--
  <g id="petal"><path d="M0 0C-17-12-1-23 4-13 14-19 20-5 9-3 24 5 10 17 4 7 3 22-12 16-7 6-20 12-23-5-9-5Z" fill="currentColor"/><circle r="3.5" fill="#ffcc63"/><path d="M-4-4 5 4M-5 2 5-3" stroke="#ffdf99"/></g>
  <g id="spark"><rect width="29" height="12" rx="2" fill="#c12c1e"/><path d="M2 3h25" stroke="#f46232" stroke-width="3"/><path d="M4 1v10M24 1v10" stroke="#ffc965" stroke-width="2"/></g>
  <g id="pine"><path d="M0 0v-58" stroke="#40554b" stroke-width="3"/><path fill="#45695b" d="M0-63-12-43-5-45-19-29-8-32-24-15-5-18-16-8 21-11 10-23 20-22 7-37 14-36Z"/></g>
+ <linearGradient id="lotus-blush" x2="0" y2="1"><stop stop-color="#db3757"/><stop offset=".52" stop-color="#ff98a0"/><stop offset="1" stop-color="#fff4ce"/></linearGradient>
+ <g id="lotus-bloom" fill="url(#lotus-blush)" stroke="#df5864" stroke-width="1.2">
+  <path d="M0 0Q-24-25 1-65Q23-26 0 0Z"/>
+  <path d="M0 0Q-34-3-36-48Q-6-41 0 0Q7-39 36-48Q33-5 0 0Z"/>
+  <path d="M0 0Q-36 6-53-25Q-18-29 0 0Q18-30 54-26Q35 6 0 0Z"/>
+  <ellipse cy="-9" rx="12" ry="6" fill="#ffc045"/>
+  <path d="M0 2Q-26-1-27-20Q-8-19 0-5Q9-19 27-20Q26-1 0 2Z"/>
+ </g>
+ <g id="lotus-pad">
+  <path fill="currentColor" d="M0 0L-44-15Q-68-7-55 7C-40 20-19 12-4 21C13 29 35 10 49 10C63 1 49-23 27-19Q6-27-27-20Z"/>
+  <path fill="none" stroke="#d0df87" stroke-width="1.4" d="M-47 4Q-25 0 0 0L-10 15M0 0L31 10M0 0L45-8M0 0L12-17"/>
+  <ellipse cx="22" cy="-4" rx="5" ry="2.7" fill="#efffcf"/>
+ </g>
+ <g id="willow-frond">
+  <path d="M0 0Q-25 42-13 126" fill="none" stroke="#768843" stroke-width="2"/>
+  <path fill="currentColor" d="M-6 14Q-29 19-38 58Q-17 42-6 14M-13 40Q3 34 9 13Q-10 21-13 40M-16 51Q-39 65-39 98Q-20 78-16 51M-17 75Q6 63 6 37Q-10 51-17 75M-17 85Q-33 103-24 134Q-15 111-17 85M-15 104Q5 88 3 66Q-11 79-15 104M-14 111Q-15 138 4 152Q0 126-14 111"/>
+ </g>
+ <g id="maple-fan">
+  <path fill="currentColor" d="M0 10L-24 14L-19 8L-34-5L-20-4L-22-10L-10-4L-21-28L-10-22L-9-27L-5-15L0-40L6-14L12-27L13-21L24-27L12-4L23-11L21-4L35-6L19 8L24 13Z"/>
+  <path d="M-3 25Q1 15 0-29M-25-2L0 8L25-2M-15-19L0 8L17-19" fill="none" stroke="#ffd16b" stroke-width="1.6"/>
+ </g>
+ <g id="ice-star" stroke="#fffefa" stroke-width="2.7" stroke-linecap="round" fill="none">
+  <path id="ice-axis" d="M0-13V13M-4-10L0-6L4-10M-4 10L0 6L4 10"/>
+  <use href="#ice-axis" transform="rotate(60)"/><use href="#ice-axis" transform="rotate(-60)"/>
+ </g>
+ <path id="pine-snow" fill="#fffaf1" d="M0-63L-12-43L-1-50L11-42ZM-5-45L-19-29L-3-36L12-31L5-40L0-37ZM-8-32L-24-15L-5-23L9-18L16-22L-2-29Z"/>
 </defs>
 <circle cx="300" cy="223" r="200" fill="none" stroke="#c89c5d" stroke-width="1.5"/>
 <circle cx="300" cy="223" r="191" fill="none" stroke="#88462a" stroke-width="9"/>
 <g clip-path="url(#moon)"><path fill="url(#sky)" d="M90 25h410v400H90z"/><circle cx="356" cy="139" r="45" fill="#f38248"/><path d="M261 153h107m-61 7h99M155 128h73m-24 5h52" stroke="#ffefcc" stroke-width="3" stroke-linecap="round"/>
 <path fill="#d3bb93" d="M80 225 161 147l24 16 31-29 15 8 19-14 42 40 26 6 21 19 43-20 32-30 16 10 30-28 65 76v111H80Z"/>
+<path class="in-winter" display="none" fill="#fffaf2" d="M128 179L161 147L185 163L216 134L231 142L250 128L292 168L318 174L339 193L306 183L278 168L267 173L249 146L228 161L216 146L187 177L164 158ZM382 173L414 143L430 153L460 125L491 154L459 142L428 169L414 155Z"/>
 <path fill="#a1b3a0" d="M80 205q40 13 64-12l28-26 42 32 30-6 29 18 55 14 31-14 38-27 21 4 71-49v135H80Z"/>
 <path fill="url(#hill)" d="M85 183q45-3 87 33l55-9 28 13 67 23 45-16 55-19 27-22 42 7v89H85Z"/>
 <path fill="#dbe0c6" d="M94 260h400v141H94Z"/><path fill="#608270" d="M111 204q65 25 107 51l67 10-165 4zm386-1q-41 53-142 65l132 5z"/>
@@ -53,34 +174,139 @@ summary{cursor:pointer;min-height:44px;color:#863324}#route summary{color:var(--
 <g fill="#374e44"><path d="M207 296q24 5 64 0l-11 6h-43Z"/><path d="M231 296q2-17 12-16t11 16Z"/><path d="M216 293l4-12 4 12"/><circle cx="220" cy="279" r="2.4"/></g><path d="M207 279l23 24" stroke="#374e44" stroke-width="1.7"/>
 <path d="M267 107q7-3 11 3 3-8 12-9m8 17q6-4 10 1 3-6 9-7m-58 12q4-2 7 2 2-6 8-6" fill="none" stroke="#694b37" stroke-width="2"/>
 <use href="#pine" transform="translate(170 258) scale(.8)"/><use href="#pine" transform="translate(146 258) scale(1.1)"/><use href="#pine" transform="translate(185 261) scale(.55)"/><use href="#pine" transform="translate(432 259) scale(.62)"/><use href="#pine" transform="translate(450 260) scale(.9)"/>
+<g class="in-winter" display="none">
+ <use href="#pine-snow" transform="translate(170 258) scale(.8)"/><use href="#pine-snow" transform="translate(146 258) scale(1.1)"/><use href="#pine-snow" transform="translate(185 261) scale(.55)"/><use href="#pine-snow" transform="translate(432 259) scale(.62)"/><use href="#pine-snow" transform="translate(450 260) scale(.9)"/>
+ <g class="snowfall" fill="#fffefa">
+  <use href="#ice-star" x="251" y="78"/><use href="#ice-star" x="364" y="173"/><use href="#ice-star" x="211" y="220"/><use href="#ice-star" x="418" y="109"/>
+  <circle cx="291" cy="62" r="3"/><circle cx="376" cy="87" r="4"/><circle cx="309" cy="144" r="3"/><circle cx="237" cy="173" r="4"/><circle cx="180" cy="156" r="3"/><circle cx="303" cy="213" r="4"/><circle cx="399" cy="207" r="3"/><circle cx="346" cy="236" r="3"/><circle cx="263" cy="245" r="3"/><circle cx="462" cy="187" r="4"/>
+ </g>
+</g>
 <g stroke="#9d5733" stroke-width="5" fill="none"><path d="M203 52v47h-42v87h-52m295-133v46h39v87h51M118 241h35v75h48m278-75h-32v75h-48"/></g></g>
+<g class="plum-wood">
 <g fill="none" stroke="#71412d" stroke-linecap="round"><path d="M78 213q11-56 68-82l28-41 48-22" stroke-width="7"/><path d="M118 145l-3-46 20-35m7 70 66-19 20-23m-61 11 10-47 17-21m-16 77 41 9 32-6M94 172l-20-14" stroke-width="3.2"/></g>
+</g>
+<g class="plum-flowers">
 <g color="#be392c"><use href="#petal" transform="translate(135 66) scale(.65)"/><use href="#petal" transform="translate(116 119) scale(.93)"/><use href="#petal" transform="translate(172 96) scale(.94)"/><use href="#petal" transform="translate(184 47) scale(.62)"/><use href="#petal" transform="translate(221 68) scale(.65)"/><use href="#petal" transform="translate(223 98) scale(.55)"/><use href="#petal" transform="translate(81 161) scale(.69)"/></g>
 <g color="#ef845d"><use href="#petal" transform="translate(147 129) scale(.67)"/><use href="#petal" transform="translate(190 117) scale(.7)"/><use href="#petal" transform="translate(113 90) scale(.51)"/><use href="#petal" transform="translate(246 116) scale(.54)"/></g>
+</g>
+<g class="in-winter" display="none" fill="#fffcf4" stroke="#aec5ce" stroke-width="1.3">
+ <path d="M79 198Q85 161 120 142Q130 130 145 128Q130 117 111 135Q79 153 79 198ZM145 129L174 88L221 66Q203 54 174 76Q159 74 145 129ZM190 115Q207 101 218 114L241 114Q234 123 190 115Z"/>
+</g>
+<g class="in-summer" display="none">
+ <path d="M52 142Q97 43 229 51Q127 56 52 142" fill="#69512f"/>
+ <g class="willow-sway">
+  <use href="#willow-frond" transform="translate(111 77) scale(.88)" color="#31734a"/><use href="#willow-frond" transform="translate(147 61) scale(.7)" color="#7da83c"/><use href="#willow-frond" transform="translate(184 53) scale(.62)" color="#388350"/><use href="#willow-frond" transform="translate(221 51) scale(.43)" color="#96ad36"/>
+ </g>
+ <path d="M80 353Q93 317 75 274M122 354Q142 317 132 249M181 349Q177 308 184 280" stroke="#376b42" stroke-width="3.5" fill="none"/>
+ <use href="#lotus-pad" transform="translate(182 316) rotate(-8) scale(.8)" color="#619744"/>
+ <use href="#lotus-pad" transform="translate(87 324) rotate(9) scale(1.07)" color="#237960"/>
+ <use href="#lotus-bloom" transform="translate(132 262) rotate(8) scale(.94)"/>
+ <use href="#lotus-bloom" transform="translate(184 286) rotate(-12) scale(.45)"/>
+ <path d="M75 280Q49 269 62 231Q92 254 75 280" fill="url(#lotus-blush)" stroke="#e26470"/>
+ <path d="M75 281Q60 276 59 259L75 273L82 253Q84 274 75 281" fill="#457839"/>
+ <g class="dragonfly-hover"><g transform="translate(215 204) rotate(24)">
+  <path d="M0 0Q-52-24-40-6Q-32 0 0 0Q-45 4-34 12Q-24 16 0 0Q24 16 34 12Q45 4 0 0Q32 0 40-6Q52-24 0 0" fill="#fffbdc" fill-opacity=".84" stroke="#bd793a"/>
+  <path d="M0-4V26" stroke="#bc361d" stroke-width="4" stroke-linecap="round"/><circle cy="-5" r="4" fill="#84311d"/>
+ </g></g>
+</g>
+<g class="in-autumn" display="none">
+ <use href="#maple-fan" transform="translate(128 76) rotate(-35) scale(.91)" color="#c04021"/>
+ <use href="#maple-fan" transform="translate(181 53) rotate(8) scale(.75)" color="#e5821b"/>
+ <use href="#maple-fan" transform="translate(214 71) rotate(47) scale(.86)" color="#b92e1a"/>
+ <use href="#maple-fan" transform="translate(108 120) rotate(-63)" color="#eb701c"/>
+ <use href="#maple-fan" transform="translate(155 110) rotate(-21) scale(1.1)" color="#d33819"/>
+ <use href="#maple-fan" transform="translate(196 118) rotate(153) scale(.73)" color="#ffad23"/>
+ <use href="#maple-fan" transform="translate(232 109) rotate(65) scale(.71)" color="#dd4916"/>
+ <use href="#maple-fan" transform="translate(81 156) rotate(-49) scale(.8)" color="#bc2e1c"/>
+ <g class="maple-drift"><use href="#maple-fan" transform="translate(74 252) rotate(-135) scale(.57)" color="#ed7716"/><use href="#maple-fan" transform="translate(514 243) rotate(28) scale(.68)" color="#c6381b"/><use href="#maple-fan" transform="translate(190 205) rotate(110) scale(.41)" color="#f9af25"/></g>
+</g>
 <use href="#light" transform="translate(495 90) scale(1.04)"/><use href="#light" transform="translate(554 62) scale(.63)"/>
+<g class="in-spring">
 <g transform="translate(505 192)"><path d="M-9-12Q5-5 1 23L-1 51 6 84-2 123" fill="none" stroke="#b24d31" stroke-width="2.4"/><use href="#spark" transform="translate(1 5) rotate(36)"/><use href="#spark" transform="translate(-26 26) rotate(-39)"/><use href="#spark" transform="translate(2 29) rotate(34)"/><use href="#spark" transform="translate(-26 50) rotate(-32)"/><use href="#spark" transform="translate(3 52) rotate(36)"/><use href="#spark" transform="translate(-21 72) rotate(-32)"/><use href="#spark" transform="translate(7 78) rotate(37)"/><use href="#spark" transform="translate(-23 101) rotate(-32)"/><use href="#spark" transform="translate(3 105) rotate(57)"/></g>
+</g>
 <path d="M52 346h497l36 55-10 10H35l-9-10Z" fill="url(#wood)"/><path d="M35 405h541m-513-44h274m-141 21h354" fill="none" stroke="#924a28" stroke-opacity=".55" stroke-width="2"/>
 <path d="M50 412h498l-7 11H59Z" fill="#975134"/><path d="M72 423h461" stroke="#bf8e4b" stroke-width="2"/>
 <g transform="rotate(-6 206 369)"><ellipse cx="205" cy="387" rx="125" ry="10" fill="#643520" opacity=".22"/><rect x="98" y="332" width="192" height="52" rx="2" fill="#fff1d0" stroke="#bc8f51"/><path d="M103 341h183m-183 34h183" stroke="#dea358"/><path d="M94 327v64m198-64v64" stroke="#773b28" stroke-width="12" stroke-linecap="round"/><path d="M94 335v47m198-47v47" stroke="#cc9058" stroke-width="7"/><path d="M115 352h102m-102 8h75m-75 8h86" stroke="#865b36" stroke-width="2"/><rect x="249" y="347" width="21" height="21" rx="2" fill="#b83425"/><path d="M253 351h12v13h-12zm6 0v13m-6-6h12" stroke="#ffd4a0" fill="none"/></g>
 <g transform="translate(321 292)"><ellipse cx="79" cy="102" rx="105" ry="15" fill="#6f3920" opacity=".27"/><ellipse cx="72" cy="95" rx="99" ry="14" fill="#d1a06e"/><ellipse cx="72" cy="91" rx="101" ry="15" fill="#fff5dd"/><ellipse cx="72" cy="90" rx="79" ry="10" stroke="#be925c" fill="#ebcda0"/>
 <path d="M131 27c66-21 52 48-9 47" fill="none" stroke="#fff1cc" stroke-width="12"/><path d="M0 18q5 77 70 77t71-77" fill="url(#cup)" stroke="#bd8b5b"/><ellipse cx="70" cy="18" rx="70" ry="17" fill="#fff9ea"/><ellipse cx="70" cy="19" rx="63" ry="13" fill="#9b502b"/><ellipse cx="70" cy="19" rx="56" ry="10" fill="#c57e42"/><path d="M69 28C18 16 44 8 60 14 38 15 55 20 69 22 85 19 93 14 79 14 103 6 113 20 69 28M69 21Q44 9 69 13q25-4 0 8" fill="#fff1cf"/>
-<path d="M9 48q64 24 123 0" stroke="#b77342" fill="none" stroke-width="1.5"/><path d="M12 54q60 24 118 0" stroke="#b77342" fill="none"/><path d="M61 2c-21-25 27-30 1-58m18 57c-16-22 22-28 8-43" fill="none" stroke="#fffbee" stroke-width="3.5" stroke-linecap="round"/></g>
+<path d="M9 48q64 24 123 0" stroke="#b77342" fill="none" stroke-width="1.5"/><path d="M12 54q60 24 118 0" stroke="#b77342" fill="none"/>
+<g class="coffee-steam" fill="none" stroke="#fffbee" stroke-width="3.5" stroke-linecap="round">
+ <path d="M61 2c-21-25 27-30 1-58"/><path d="M80 1c-16-22 22-28 8-43"/>
+</g></g>
+<g class="in-autumn" display="none"><use href="#maple-fan" transform="translate(79 392) rotate(-67) scale(.65 .5)" color="#b62a15"/><use href="#maple-fan" transform="translate(267 395) rotate(79) scale(.42)" color="#e75617"/></g>
+<g class="plum-flowers">
 <use href="#petal" transform="translate(82 398) scale(.6)" color="#b63128"/><path fill="#b03326" d="M107 410q9-14 16-3-7 5-16 3m182-14q9-14 16-3-7 5-16 3M55 282q7-15 15-3-10 6-15 3"/>
+</g>
 </svg>
-</div><figcaption>THE THIRD CUP <span>·</span> WINDOW SEAT</figcaption></figure></div>
+</div><figcaption>
+<div class="season-picker" role="group" aria-label="Window seasons" data-label="窗外四季" hidden>
+<button type="button" data-weather="spring"><i lang="zh-CN">春</i><span data-zh="梅枝">Spring</span></button>
+<button type="button" data-weather="summer"><i lang="zh-CN">夏</i><span data-zh="荷风">Summer</span></button>
+<button type="button" data-weather="autumn"><i lang="zh-CN">秋</i><span data-zh="枫红">Autumn</span></button>
+<button type="button" data-weather="winter"><i lang="zh-CN">冬</i><span data-zh="落雪">Winter</span></button>
+</div></figcaption></figure></div>
+
 </div></header>
 <main class="wrap">
-<section id="timeline" class="section"><div class="section-head"><div><p class="folio">壹　 /　 MAY — DEC 2026</p><h2>一卷八折</h2></div><p class="intro">每月一篇，选一枚月签开卷。</p></div>
-<div id="issue-controls" hidden><div class="issue-nav" role="group" aria-label="选择月份"><button type="button" data-issue="05" aria-controls="issue-05" aria-pressed="false"><b>五月</b><span>现场笔记</span></button><button type="button" data-issue="06" aria-controls="issue-06" aria-pressed="false"><b>六月</b><span>第一部完结</span></button><button type="button" data-issue="07" aria-controls="issue-07" aria-pressed="false"><b>七月</b><span>写到一半</span></button><button type="button" data-issue="08" aria-controls="issue-08" aria-pressed="false"><b>八月</b><span>吧台账本</span></button><button type="button" data-issue="09" aria-controls="issue-09" aria-pressed="false"><b>九月</b><span>换一张工位</span></button><button type="button" data-issue="10" aria-controls="issue-10" aria-pressed="false"><b>十月</b><span>桌边闲聊</span></button><button type="button" data-issue="11" aria-controls="issue-11" aria-pressed="false"><b>十一月</b><span>回到现场</span></button><button type="button" data-issue="12" aria-controls="issue-12" aria-pressed="false"><b>十二月</b><span>读者来稿</span></button></div></div>
-<div class="issue-stage"><article class="issue" id="issue-05" data-issue-page="05"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-05-20">2026.05.20</time> <span>现场笔记</span></p><h3>从一张账单开始</h3><p class="issue-deck">每跑一步测试，就得发一张截图。后来我发现，很多答案本来就在网页里。</p><div class="issue-links"><a class="read-primary" href="https://dev.to/xulingfeng/i-cut-my-ai-test-automation-cost-by-300x-by-ditching-vision-models-4go7" title="I Cut My AI Test Automation Cost by 300x by Ditching Vision Models">读这一篇 ↗</a><a class="month-link" href="catalog.html?month=05" data-filter-month="05">翻本月 12 篇 →</a></div></div><div class="issue-art tone-0"><span>五月记</span><strong>400</strong><span>美元 · 那时一个月的 API 账单</span></div></article><article class="issue" id="issue-06" data-issue-page="06"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-06-21">2026.06.21</time> <span>第一部完结</span></p><h3>写完十五篇，回头看看</h3><p class="issue-deck">故事发出去之后，有位读者说中了我还没想好怎么形容的那种人。后来每写一篇，我都回去看看那条留言。</p><div class="issue-links"><a class="read-primary" href="https://dev.to/xulingfeng/15-ai-stories-later-some-honest-words-o9j" title="15 AI Stories Later, Some Honest Words">读这一篇 ↗</a><a class="month-link" href="catalog.html?month=06" data-filter-month="06">翻本月 20 篇 →</a></div></div><div class="issue-art tone-1"><span>六月记</span><strong>15</strong><span>篇故事 · AI, Ego &amp; Regret</span></div></article><article class="issue" id="issue-07" data-issue-page="07"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-07-26">2026.07.26</time> <span>写到一半</span></p><h3>停下来一周</h3><p class="issue-deck">连载写到十八篇，人先没了力气。我不再熬夜赶日更，也没因为一篇短文更热闹，就改写这部小说。</p><div class="issue-links"><a class="read-primary" href="https://dev.to/xulingfeng/18-stories-6-characters-18-to-go-a-half-time-check-in-on-the-36-stratagems-ih0" title="18 Stories, 6 Characters, 18 to Go — A Half-Time Check-In on the 36 Stratagems">读这一篇 ↗</a><a class="month-link" href="catalog.html?month=07" data-filter-month="07">翻本月 22 篇 →</a></div></div><div class="issue-art tone-2"><span>七月记</span><strong>18</strong><span>篇 · 《三十六计》的中点</span></div></article><article class="issue" id="issue-08" data-issue-page="08"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-08-13">2026.08.13</time> <span>吧台账本</span></p><h3>数到二十四只杯子</h3><p class="issue-deck">这一回不由我来交总结，让虚构的吧台人数杯子。他也记得那些只坐一会儿、不怎么说话的人。</p><div class="issue-links"><a class="read-primary" href="https://dev.to/xulingfeng/24-cups-36-seats-the-bartenders-ledger-40aj" title="24 Cups, 36 Seats — The Bartender&#x27;s Ledger">读这一篇 ↗</a><a class="month-link" href="catalog.html?month=08" data-filter-month="08">翻本月 11 篇 →</a></div></div><div class="issue-art tone-3"><span>八月记</span><strong>24</strong><span>只杯子 · 虚构账本里的故事</span></div></article><article class="issue" id="issue-09" data-issue-page="09"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-09-22">2026.09.22</time> <span>换一张工位</span></p><h3>十五年 QA，重新当新人</h3><p class="issue-deck">新团队有自己的节奏。先看懂它为什么这样工作，比抢着说应该怎么做更有用。</p><div class="issue-links"><a class="read-primary" href="https://dev.to/xulingfeng/two-weeks-in-a-15-year-qa-veteran-back-to-being-the-new-guy-39g3" title="Two Weeks In: A 15-Year QA Veteran, Back to Being the New Guy">读这一篇 ↗</a><a class="month-link" href="catalog.html?month=09" data-filter-month="09">翻本月 8 篇 →</a></div></div><div class="issue-art tone-4"><span>九月记</span><strong>02</strong><span>周 · 新工作的第一篇随笔</span></div></article><article class="issue" id="issue-10" data-issue-page="10"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-10-10">2026.10.10</time> <span>桌边闲聊</span></p><h3>工作时，你喝什么？</h3><p class="issue-deck">写人物写着写着，我发现点单也能写出一个人。这次就不谈指标，问问读者工作时喝哪一杯。</p><div class="issue-links"><a class="read-primary" href="https://dev.to/xulingfeng/what-do-you-drink-while-you-work-17bm" title="What Do You Drink While You Work?">读这一篇 ↗</a><a class="month-link" href="catalog.html?month=10" data-filter-month="10">翻本月 4 篇 →</a></div></div><div class="issue-art tone-5"><span>十月记</span><strong>06</strong><span>杯咖啡 · 六位小说角色</span></div></article><article class="issue" id="issue-11" data-issue-page="11"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-11-26">2026.11.26</time> <span>回到现场</span></p><h3>又坐下来做手测</h3><p class="issue-deck">写过 AI 自动化，也会亲自去点一遍。一张缺陷单很短，不代表找出问题没费功夫。</p><div class="issue-links"><a class="read-primary" href="https://dev.to/thethirdcup/i-built-ai-test-automation-today-i-went-back-to-manual-testing-mlh" title="I Built AI Test Automation. Today, I Went Back to Manual Testing.">读这一篇 ↗</a><a class="month-link" href="catalog.html?month=11" data-filter-month="11">翻本月 14 篇 →</a></div></div><div class="issue-art tone-6"><span>十一月记</span><strong>QA</strong><span>一张缺陷单 · 一次手测</span></div></article><article class="issue" id="issue-12" data-issue-page="12"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-12-09">2026.12.09</time> <span>读者来稿</span></p><h3>翻到自己的文章就跳过</h3><p class="issue-deck">我从第三杯的文章列表底部开始往回读。没洗的衣服、客满的咖啡馆，这些是别人用自己的名字发表的故事。</p><div class="issue-links"><a class="read-primary" href="https://dev.to/thethirdcup/the-third-cup-our-stories-so-far-4nfi" title="The Third Cup: Our Stories, So Far">读这一篇 ↗</a><a class="month-link" href="catalog.html?month=12" data-filter-month="12">翻本月 11 篇 →</a></div></div><div class="issue-art tone-7"><span>十二月记</span><strong>客</strong><span>客稿回顾 · The Third Cup</span></div></article></div>
-<div class="issue-footer" id="issue-footer" hidden><button id="issue-prev" type="button">← 上一个月</button><span id="issue-status" role="status"></span><button id="issue-next" type="button">下一个月 →</button></div></section>
-<section id="route" class="section"><p class="folio">贰　 /　 FIVE STOPS</p><details><summary>五篇串起这一年</summary><div class="nodes picks"><article class="milestone lead"><time datetime="2026-05-20">05/20</time><h3>从一张账单开始</h3><p>五月，每跑一步测试就发一张截图。后来发现，网页结构里已经有大部分答案。</p><a href="https://dev.to/xulingfeng/i-cut-my-ai-test-automation-cost-by-300x-by-ditching-vision-models-4go7">读 DEV 原文 <span aria-hidden="true">↗</span><span class="sr-only">：I Cut My AI Test Automation Cost by 300x by Ditching Vision Models</span></a></article><article class="milestone lead"><time datetime="2026-06-21">06/21</time><h3>写完十五篇，回头看看</h3><p>最早是想把测试经验说清楚，后来写完了一组虚构故事。读者的一句评论，让我认出了自己一直想写的那种人。</p><a href="https://dev.to/xulingfeng/15-ai-stories-later-some-honest-words-o9j">读 DEV 原文 <span aria-hidden="true">↗</span><span class="sr-only">：15 AI Stories Later, Some Honest Words</span></a></article><article class="milestone"><time datetime="2026-09-22">09/22</time><h3>十五年 QA，重新当新人</h3><p>换工作后，熟悉的判断不见得适用。我在这篇也提起一条旧评论：小说里的一个时间矛盾，我竟然看了三十多遍还没看出来。</p><a href="https://dev.to/xulingfeng/two-weeks-in-a-15-year-qa-veteran-back-to-being-the-new-guy-39g3">读 DEV 原文 <span aria-hidden="true">↗</span><span class="sr-only">：Two Weeks In: A 15-Year QA Veteran, Back to Being the New Guy</span></a></article><article class="milestone"><time datetime="2026-11-26">11/26</time><h3>又坐下来做手测</h3><p>五月问的是怎么少做重复操作。到十一月，我又从一张很短的缺陷单想起：报告写得短，不等于发现它没费功夫。</p><a href="https://dev.to/thethirdcup/i-built-ai-test-automation-today-i-went-back-to-manual-testing-mlh">读 DEV 原文 <span aria-hidden="true">↗</span><span class="sr-only">：I Built AI Test Automation. Today, I Went Back to Manual Testing.</span></a></article><article class="milestone lead"><time datetime="2026-12-09">12/09</time><h3>翻到自己的文章就跳过</h3><p>十二月回读第三杯的客稿。Sylwia 写没空洗的衣服，Shubhra 写客满的咖啡馆和接不了请求的 API。这些不是我的故事。</p><a href="https://dev.to/thethirdcup/the-third-cup-our-stories-so-far-4nfi">读 DEV 原文 <span aria-hidden="true">↗</span><span class="sr-only">：The Third Cup: Our Stories, So Far</span></a></article></div></details></section>
-<section id="checkpoints" class="section"><p class="folio">叁 / THE BARTENDER’S LEDGER</p><h2>《三十六计》如何写完</h2><p class="intro">这些不是年底重写的总结。每篇都留下了写到那个节点时的想法；24 篇、30 篇和完结后记则把回看本身写进了小说。</p><details open><summary>6 → 12 → 18 → 24 → 30 → 完结</summary><div class="nodes sequence"><article class="milestone"><time datetime="2026-07-06">07/06</time><h3>06 / 放下旧套路</h3><p>让角色自己走一步，而不是总等系统坏了才有人叫他回来。</p><a href="https://dev.to/xulingfeng/6-stories-6-people-16-of-the-way-an-honest-check-in-on-the-36-stratagems-series-55ci">读 DEV 原文 <span aria-hidden="true">↗</span><span class="sr-only">：6 Stories, 6 People, 1/6 of the Way — An Honest Check-In on the 36 Stratagems Series</span></a></article><article class="milestone"><time datetime="2026-07-13">07/13</time><h3>12 / 换一个人入场</h3><p>用一场模拟访谈回看写法；静音频道那篇，主角从 Leo 换成了 Mark。</p><a href="https://dev.to/xulingfeng/12-stories-in-and-a-journalist-came-to-interview-me-45f5">读 DEV 原文 <span aria-hidden="true">↗</span><span class="sr-only">：12 Stories In, and a Journalist Came to Interview Me</span></a></article><article class="milestone"><time datetime="2026-07-26">07/26</time><h3>18 / 停下来一周</h3><p>写到一半精力见底。不追日更，也没有因为一篇短文更受关注，就把连载改成另一种写法。</p><a href="https://dev.to/xulingfeng/18-stories-6-characters-18-to-go-a-half-time-check-in-on-the-36-stratagems-ih0">读 DEV 原文 <span aria-hidden="true">↗</span><span class="sr-only">：18 Stories, 6 Characters, 18 to Go — A Half-Time Check-In on the 36 Stratagems</span></a></article><article class="milestone"><time datetime="2026-08-13">08/13</time><h3>24 / 让吧台人数杯子</h3><p>把阶段总结写成虚构账本，数故事，也留意那些坐下或经过的人。</p><a href="https://dev.to/xulingfeng/24-cups-36-seats-the-bartenders-ledger-40aj">读 DEV 原文 <span aria-hidden="true">↗</span><span class="sr-only">：24 Cups, 36 Seats — The Bartender&#x27;s Ledger</span></a></article><article class="milestone"><time datetime="2026-09-11">09/11</time><h3>30 / 多出来一份文件</h3><p>让小说里的半协议 AI 回看已经发生的事，保留一份还说不清来路的文件。</p><a href="https://dev.to/xulingfeng/stratagems-thirty-records-in-the-ai-found-a-file-nobody-wrote-2lil">读 DEV 原文 <span aria-hidden="true">↗</span><span class="sr-only">：Stratagems: Thirty Records In, the AI Found a File Nobody Wrote</span></a></article><article class="milestone"><time datetime="2026-11-20">11/20</time><h3>完结 / 留下三个问题</h3><p>吧台人关灯收书，半协议 AI 的三个问题都没得到回答。</p><a href="https://dev.to/xulingfeng/after-the-thirty-six-stratagems-three-questions-gb1">读 DEV 原文 <span aria-hidden="true">↗</span><span class="sr-only">：After the Thirty-Six Stratagems: Three Questions</span></a></article></div></details></section>
+<section id="timeline" class="section">
+<div class="section-head"><div><p class="folio" data-zh="壹　 /　 五月至十二月">01　/　MAY — DECEMBER</p><h2 data-zh="一卷八折">Eight months, one scroll</h2></div><p class="intro" data-zh="选一条路读这一年。">Choose a way through the year.</p></div>
+<div class="paths" hidden>
+<button data-path="sky" type="button" aria-controls="sky-panel"><b lang="zh-CN">天</b><span data-zh="时序 · 逐月翻阅">Sky · The seasons</span></button>
+<button data-path="earth" type="button" aria-controls="earth"><b lang="zh-CN">地</b><span data-zh="现场 · 测试与工具">Earth · The workbench</span></button>
+<button data-path="people" type="button" aria-controls="people"><b lang="zh-CN">人</b><span data-zh="相遇 · 人物与读者">People · The café</span></button>
+</div>
+<div id="sky-panel" data-panel="sky"><p class="path-note" data-zh="五月入卷，一月一画。点月签换景，点画看全幅。">One painting for each month, starting in May. Choose a month, then tap the painting to see the full leaf.</p>
+<div id="issue-controls" hidden><div class="issue-nav" role="group" aria-label="Choose a month" data-label="选择月份"><button type="button" data-issue="05" aria-controls="issue-05" aria-pressed="false"><b data-zh="五月">May</b><span data-zh="现场笔记">Field notes</span></button><button type="button" data-issue="06" aria-controls="issue-06" aria-pressed="false"><b data-zh="六月">Jun</b><span data-zh="第一部完结">First series</span></button><button type="button" data-issue="07" aria-controls="issue-07" aria-pressed="false"><b data-zh="七月">Jul</b><span data-zh="写到一半">Halfway</span></button><button type="button" data-issue="08" aria-controls="issue-08" aria-pressed="false"><b data-zh="八月">Aug</b><span data-zh="吧台账本">The ledger</span></button><button type="button" data-issue="09" aria-controls="issue-09" aria-pressed="false"><b data-zh="九月">Sep</b><span data-zh="换一张工位">New desk</span></button><button type="button" data-issue="10" aria-controls="issue-10" aria-pressed="false"><b data-zh="十月">Oct</b><span data-zh="桌边闲聊">Coffee break</span></button><button type="button" data-issue="11" aria-controls="issue-11" aria-pressed="false"><b data-zh="十一月">Nov</b><span data-zh="回到现场">Hands on</span></button><button type="button" data-issue="12" aria-controls="issue-12" aria-pressed="false"><b data-zh="十二月">Dec</b><span data-zh="读者来稿">Guest posts</span></button></div></div>
+<div class="issue-footer" id="issue-footer" hidden><button id="issue-prev" type="button" data-zh="← 上一月">← Previous</button><span id="issue-status" role="status"></span><button id="issue-next" type="button" data-zh="下一月 →">Next →</button></div>
+<div class="issue-stage"><article class="issue" id="issue-05" data-issue-page="05"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-05-20">2026.05.20</time> · <span data-zh="现场笔记">Field notes</span></p><h3 data-zh="从一张账单开始">It started with a bill</h3><p class="issue-deck"><span data-zh="每跑一步测试，就得发一张截图。后来我发现，很多答案本来就在网页里。">I was sending a screenshot to a model at every step. Often the answer was already there in the page structure.</span></p><div class="issue-links"><a class="read-primary" href="https://dev.to/xulingfeng/i-cut-my-ai-test-automation-cost-by-300x-by-ditching-vision-models-4go7" title="I Cut My AI Test Automation Cost by 300x by Ditching Vision Models"><span data-zh="读这一篇 ↗">Read on DEV ↗</span></a><a class="month-link" href="catalog.html?month=05" data-filter-month="05"><span data-zh="翻本月 12 篇 →">All 12 posts →</span></a></div></div><figure class="leaf"><button class="enlarge" type="button" aria-haspopup="dialog" data-art="1955.37.3"><img src="art/1955.37.3.webp" alt="Boating in Spring Water" data-alt="春水泛舟"><span aria-hidden="true">⤢</span><span class="sr-only" data-zh="放大画作">Enlarge painting</span></button><figcaption><span data-zh="春水泛舟">Boating in Spring Water</span> · <a href="https://www.clevelandart.org/art/1955.37.3">CC0 ↗</a></figcaption></figure></article><article class="issue" id="issue-06" data-issue-page="06"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-06-21">2026.06.21</time> · <span data-zh="第一部完结">First series</span></p><h3 data-zh="写完十五篇，回头看看">Fifteen stories later</h3><p class="issue-deck"><span data-zh="故事发出去之后，有位读者说中了我还没想好怎么形容的那种人。后来每写一篇，我都回去看看那条留言。">A reader put a name to the kind of person I was trying to write. Before each new story, I went back to that comment.</span></p><div class="issue-links"><a class="read-primary" href="https://dev.to/xulingfeng/15-ai-stories-later-some-honest-words-o9j" title="15 AI Stories Later, Some Honest Words"><span data-zh="读这一篇 ↗">Read on DEV ↗</span></a><a class="month-link" href="catalog.html?month=06" data-filter-month="06"><span data-zh="翻本月 20 篇 →">All 20 posts →</span></a></div></div><figure class="leaf"><button class="enlarge" type="button" aria-haspopup="dialog" data-art="1955.37.4"><img src="art/1955.37.4.webp" alt="The Stream of Wuling" data-alt="武陵溪"><span aria-hidden="true">⤢</span><span class="sr-only" data-zh="放大画作">Enlarge painting</span></button><figcaption><span data-zh="武陵溪">The Stream of Wuling</span> · <a href="https://www.clevelandart.org/art/1955.37.4">CC0 ↗</a></figcaption></figure></article><article class="issue" id="issue-07" data-issue-page="07"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-07-26">2026.07.26</time> · <span data-zh="写到一半">Halfway</span></p><h3 data-zh="停下来一周">A week off</h3><p class="issue-deck"><span data-zh="连载写到十八篇，人先没了力气。我不再熬夜赶日更，也没因为一篇短文更热闹，就改写这部小说。">Eighteen stories in, I ran out of steam. A short post got more attention than most of the series. I kept the series and gave up the late nights.</span></p><div class="issue-links"><a class="read-primary" href="https://dev.to/xulingfeng/18-stories-6-characters-18-to-go-a-half-time-check-in-on-the-36-stratagems-ih0" title="18 Stories, 6 Characters, 18 to Go — A Half-Time Check-In on the 36 Stratagems"><span data-zh="读这一篇 ↗">Read on DEV ↗</span></a><a class="month-link" href="catalog.html?month=07" data-filter-month="07"><span data-zh="翻本月 22 篇 →">All 22 posts →</span></a></div></div><figure class="leaf"><button class="enlarge" type="button" aria-haspopup="dialog" data-art="1955.37.9"><img src="art/1955.37.9.webp" alt="Pleasure in a Mountain Brook" data-alt="山溪清趣"><span aria-hidden="true">⤢</span><span class="sr-only" data-zh="放大画作">Enlarge painting</span></button><figcaption><span data-zh="山溪清趣">Pleasure in a Mountain Brook</span> · <a href="https://www.clevelandart.org/art/1955.37.9">CC0 ↗</a></figcaption></figure></article><article class="issue" id="issue-08" data-issue-page="08"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-08-13">2026.08.13</time> · <span data-zh="吧台账本">The ledger</span></p><h3 data-zh="数到二十四只杯子">Twenty-four cups on the shelf</h3><p class="issue-deck"><span data-zh="这一回不由我来交总结，让虚构的吧台人数杯子。他也记得那些只坐一会儿、不怎么说话的人。">I let the bartender take stock this time. He remembered the guests who sat quietly, too.</span></p><div class="issue-links"><a class="read-primary" href="https://dev.to/xulingfeng/24-cups-36-seats-the-bartenders-ledger-40aj" title="24 Cups, 36 Seats — The Bartender&#x27;s Ledger"><span data-zh="读这一篇 ↗">Read on DEV ↗</span></a><a class="month-link" href="catalog.html?month=08" data-filter-month="08"><span data-zh="翻本月 11 篇 →">All 11 posts →</span></a></div></div><figure class="leaf"><button class="enlarge" type="button" aria-haspopup="dialog" data-art="1955.37.12"><img src="art/1955.37.12.webp" alt="Shibiao Waiting for the Moon" data-alt="士标待月"><span aria-hidden="true">⤢</span><span class="sr-only" data-zh="放大画作">Enlarge painting</span></button><figcaption><span data-zh="士标待月">Shibiao Waiting for the Moon</span> · <a href="https://www.clevelandart.org/art/1955.37.12">CC0 ↗</a></figcaption></figure></article><article class="issue" id="issue-09" data-issue-page="09"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-09-22">2026.09.22</time> · <span data-zh="换一张工位">New desk</span></p><h3 data-zh="十五年 QA，重新当新人">The new guy, fifteen years in</h3><p class="issue-deck"><span data-zh="新团队有自己的节奏。先看懂它为什么这样工作，比抢着说应该怎么做更有用。">My new team worked at a different pace. Before telling anyone how I’d do things, I wanted to understand why they did it their way.</span></p><div class="issue-links"><a class="read-primary" href="https://dev.to/xulingfeng/two-weeks-in-a-15-year-qa-veteran-back-to-being-the-new-guy-39g3" title="Two Weeks In: A 15-Year QA Veteran, Back to Being the New Guy"><span data-zh="读这一篇 ↗">Read on DEV ↗</span></a><a class="month-link" href="catalog.html?month=09" data-filter-month="09"><span data-zh="翻本月 8 篇 →">All 8 posts →</span></a></div></div><figure class="leaf"><button class="enlarge" type="button" aria-haspopup="dialog" data-art="1955.37.7"><img src="art/1955.37.7.webp" alt="Landscape with Artist on a Bridge" data-alt="桥上观山"><span aria-hidden="true">⤢</span><span class="sr-only" data-zh="放大画作">Enlarge painting</span></button><figcaption><span data-zh="桥上观山">Landscape with Artist on a Bridge</span> · <a href="https://www.clevelandart.org/art/1955.37.7">CC0 ↗</a></figcaption></figure></article><article class="issue" id="issue-10" data-issue-page="10"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-10-10">2026.10.10</time> · <span data-zh="桌边闲聊">Coffee break</span></p><h3 data-zh="工作时，你喝什么？">What do you drink at work?</h3><p class="issue-deck"><span data-zh="写人物写着写着，我发现点单也能写出一个人。这次就不谈指标，问问读者工作时喝哪一杯。">It took me a while to notice how much a coffee order could tell me about a character. Then I asked the readers what they drank.</span></p><div class="issue-links"><a class="read-primary" href="https://dev.to/xulingfeng/what-do-you-drink-while-you-work-17bm" title="What Do You Drink While You Work?"><span data-zh="读这一篇 ↗">Read on DEV ↗</span></a><a class="month-link" href="catalog.html?month=10" data-filter-month="10"><span data-zh="翻本月 4 篇 →">All 4 posts →</span></a></div></div><figure class="leaf"><button class="enlarge" type="button" aria-haspopup="dialog" data-art="1955.37.6"><img src="art/1955.37.6.webp" alt="Traveling in Autumn Mountains" data-alt="秋山行旅"><span aria-hidden="true">⤢</span><span class="sr-only" data-zh="放大画作">Enlarge painting</span></button><figcaption><span data-zh="秋山行旅">Traveling in Autumn Mountains</span> · <a href="https://www.clevelandart.org/art/1955.37.6">CC0 ↗</a></figcaption></figure></article><article class="issue" id="issue-11" data-issue-page="11"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-11-26">2026.11.26</time> · <span data-zh="回到现场">Hands on</span></p><h3 data-zh="又坐下来做手测">Back to manual testing</h3><p class="issue-deck"><span data-zh="写过 AI 自动化，也会亲自去点一遍。一张缺陷单很短，不代表找出问题没费功夫。">I build test automation. Today I clicked through the product myself. A short bug report can take a long time to earn.</span></p><div class="issue-links"><a class="read-primary" href="https://dev.to/thethirdcup/i-built-ai-test-automation-today-i-went-back-to-manual-testing-mlh" title="I Built AI Test Automation. Today, I Went Back to Manual Testing."><span data-zh="读这一篇 ↗">Read on DEV ↗</span></a><a class="month-link" href="catalog.html?month=11" data-filter-month="11"><span data-zh="翻本月 14 篇 →">All 14 posts →</span></a></div></div><figure class="leaf"><button class="enlarge" type="button" aria-haspopup="dialog" data-art="1955.37.8"><img src="art/1955.37.8.webp" alt="Landscape after Mi Fei" data-alt="仿米芾山水"><span aria-hidden="true">⤢</span><span class="sr-only" data-zh="放大画作">Enlarge painting</span></button><figcaption><span data-zh="仿米芾山水">Landscape after Mi Fei</span> · <a href="https://www.clevelandart.org/art/1955.37.8">CC0 ↗</a></figcaption></figure></article><article class="issue" id="issue-12" data-issue-page="12"><div class="issue-copy"><p class="issue-meta"><time datetime="2026-12-09">2026.12.09</time> · <span data-zh="读者来稿">Guest posts</span></p><h3 data-zh="翻到自己的文章就跳过">I skipped my own posts</h3><p class="issue-deck"><span data-zh="我从第三杯的文章列表底部开始往回读。没洗的衣服、客满的咖啡馆，这些是别人用自己的名字发表的故事。">I read the café’s guest posts from the bottom up. The laundry that had to wait. An API that knew when to turn people away. Their stories, in their words.</span></p><div class="issue-links"><a class="read-primary" href="https://dev.to/thethirdcup/the-third-cup-our-stories-so-far-4nfi" title="The Third Cup: Our Stories, So Far"><span data-zh="读这一篇 ↗">Read on DEV ↗</span></a><a class="month-link" href="catalog.html?month=12" data-filter-month="12"><span data-zh="翻本月 11 篇 →">All 11 posts →</span></a></div></div><figure class="leaf"><button class="enlarge" type="button" aria-haspopup="dialog" data-art="1955.37.11"><img src="art/1955.37.11.webp" alt="Snowy Landscape" data-alt="雪景"><span aria-hidden="true">⤢</span><span class="sr-only" data-zh="放大画作">Enlarge painting</span></button><figcaption><span data-zh="雪景">Snowy Landscape</span> · <a href="https://www.clevelandart.org/art/1955.37.11">CC0 ↗</a></figcaption></figure></article></div>
+<p class="art-credit"><a href="https://www.clevelandart.org/art/1955.37" data-zh="查士标《四季山水图册》· 1684 年">Zha Shibiao · Album of Seasonal Landscapes, 1684</a> · <span data-zh="克利夫兰艺术博物馆 · CC0 公版。月份配图为年鉴选编。">The Cleveland Museum of Art · CC0. Month pairings are editorial choices.</span></p>
+<dialog id="painting" aria-labelledby="painting-title"><form method="dialog"><button data-zh="关闭 ×">Close ×</button></form><img alt=""><p id="painting-title"></p><a data-zh="查看博物馆原作 ↗">View the museum record ↗</a></dialog></div>
+<div id="earth" data-panel="earth"><p class="path-note" data-zh="换过工位，换过工具。有些事，还是得自己动手试一遍。">Different desks, different tools. Some things I still had to try for myself.</p><div class="nodes"><article class="milestone"><time datetime="2026-05-20">05/20</time><h3 data-zh="从一张账单开始">It started with a bill</h3><p data-zh="从高额 API 账单出发，把常规网页操作从逐步传截图改为读取页面结构，保留视觉手段应对例外。">A steep API bill prompted a switch from sending screenshots at every step to reading page structure for routine web tasks. Vision stayed in reserve for exceptions.</p><a href="https://dev.to/xulingfeng/i-cut-my-ai-test-automation-cost-by-300x-by-ditching-vision-models-4go7"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: I Cut My AI Test Automation Cost by 300x by Ditching Vision Models</span></a></article><article class="milestone"><time datetime="2026-05-22">05/22</time><h3 data-zh="两台手机，三个端">Two phones, three platforms</h3><p data-zh="用两台已有手机覆盖三个被测端，记录 UI 树、坐标、OCR 各自管用与失灵的条件。">Two phones already on hand covered three test targets. The author documents when UI trees, screen coordinates and OCR worked and when each fell short.</p><a href="https://dev.to/xulingfeng/low-budget-multi-device-qa-automating-3-platforms-with-open-source-tools-4cmj"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: I QA&#x27;d 3 Devices With $0 Budget — Here&#x27;s the Open Source Stack That Did It</span></a></article><article class="milestone"><time datetime="2026-11-26">11/26</time><h3 data-zh="回去做手测">Back to manual testing</h3><p data-zh="【工作纪实】搭建 AI 测试框架的作者亲自手测项目并提交简短缺陷单，提醒开发者不要把报告不够精致误当成发现缺陷没花功夫，无法复现时应和测试人员一起核对。">The author of an AI testing framework went back to manual testing and filed terse bug reports. He reminds developers that a rough report can hide painstaking work and that a hard-to-reproduce bug merits a second look with the tester.</p><a href="https://dev.to/thethirdcup/i-built-ai-test-automation-today-i-went-back-to-manual-testing-mlh"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: I Built AI Test Automation. Today, I Went Back to Manual Testing.</span></a></article><article class="milestone"><time datetime="2026-12-14">12/14</time><h3 data-zh="做个读 DEV 的翻译器">A translator for reading DEV</h3><p data-zh="【工具实践】作者为读 DEV 做出开源 Local Translator，由 Workbuddy 编写大部分代码、自己反复试用，采用文本节点翻译保留页面结构，用端侧处理短界面文字、云端模型处理长文，并放下暂不需要的复杂容灾设计。">The author built the open-source Local Translator for reading DEV, with Workbuddy writing most of the code and the author testing it repeatedly. It preserves page structure by translating text nodes, handles short labels locally and long articles in the cloud, and skips elaborate failover for now.</p><a href="https://dev.to/thethirdcup/i-just-wanted-a-browser-translator-that-felt-right-4dki"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: I Just Wanted a Browser Translator That Felt Right ☕</span></a></article></div></div>
+<div id="people" data-panel="people"><p class="path-note" data-zh="有些人住在小说里，有些人从评论区走来。最后一篇，我只读客人写的故事。">Some of these people live in fiction. Others found me in the comments. In the last post, I put my own writing aside and read theirs.</p><div class="nodes"><article class="milestone"><time datetime="2026-06-08">06/08</time><h3 data-zh="Mark 和丢失的上下文">Mark and the missing context</h3><p data-zh="虚构故事：公司把 Mark 十二年的经验打包成 AI Skill 后裁掉他，系统迁移后旧经验照搬失灵；CTO 凌晨来电，以原薪资五倍请他回去救场。">Fiction: A company packages Mark’s twelve years of experience into an AI Skill and lays him off, but the old rules fail after a migration. The CTO calls before dawn, offering five times his old salary to come back and help.</p><a href="https://dev.to/xulingfeng/my-company-packaged-12-years-of-my-experience-into-an-ai-skill-then-laid-me-off-when-it-crashed-4b3e"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: My company packaged 12 years of my experience into an AI Skill, then laid me off. When it crashed, the CTO called at 5x my salary.</span></a></article><article class="milestone"><time datetime="2026-08-28">08/28</time><h3 data-zh="写在书前的六位读者">Six readers in the opening pages</h3><p data-zh="作者自述将 15 篇小说修订成书，纸书先在 Amazon 按需印刷发行，Kindle 版一度被拦后获批；六位 DEV 读者的评论被收入书前页。">The author revised 15 stories into a book featuring comments from six DEV readers in the front matter. Amazon released the print-on-demand paperback first and approved the Kindle edition after initially blocking it.</p><a href="https://dev.to/xulingfeng/my-book-ai-ego-regret-paperback-is-live-kindle-is-blocked-eek"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: My Book &quot;AI, Ego &amp; Regret&quot; Paperback Is Live. Kindle Is Blocked.</span></a></article><article class="milestone"><time datetime="2026-10-10">10/10</time><h3 data-zh="六个常客，六杯咖啡">Six regulars, six coffees</h3><p data-zh="写到约第十篇才发现点单能写人：Lena 的 Long Black、Mark 的手冲、Leo 的 Flat White、P 的 Espresso、Alex 的 Latte、Derek 的 Americano。由瑞幸苹果气泡美式转问读者工作喝什么、当地搭配如何、工作风格像哪杯饮料。">Around story ten, the author realized coffee orders reveal character: Lena’s long black, Mark’s pour-over, Leo’s flat white, P’s espresso, Alex’s latte and Derek’s Americano. His sparkling apple Americano from Luckin prompts questions about local favorites and which drink best fits each reader’s work style.</p><a href="https://dev.to/xulingfeng/what-do-you-drink-while-you-work-17bm"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: What Do You Drink While You Work?</span></a></article><article class="milestone"><time datetime="2026-12-09">12/09</time><h3 data-zh="翻到自己的文章就跳过">The posts I skipped</h3><p data-zh="【社群回顾／虚构框架】文章按日期回顾实际发表的 DEV 客稿，从换咖啡机丢掉取杯信号到 AI 写代码 30 秒却调试 3 小时；虚构的 Half-Protocol 则追问为何客簿唯独没有店主。">This chronological roundup of real DEV guest posts ranges from a replacement coffee machine that lost the pickup cue to AI code that took 30 seconds to write and three hours to debug. The fictional Half-Protocol asks why only the owner is missing from the guestbook.</p><a href="https://dev.to/thethirdcup/the-third-cup-our-stories-so-far-4nfi"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: The Third Cup: Our Stories, So Far</span></a></article><article class="milestone"><time datetime="2026-12-10">12/10</time><h3 data-zh="如果你来写结局">An ending of your own</h3><p data-zh="【出版筹备】作者正为《三十六计》准备 KDP 电子书和平装版，征集读者对伏笔、人物、结局和封面草案的反馈，部分留言可能在征得许可后收入书中。">While preparing KDP ebook and paperback editions of The 36 Stratagems, the author asks readers about foreshadowing, characters, the ending and draft covers. Some comments may appear in the book with permission.</p><a href="https://dev.to/thethirdcup/the-36-stratagems-beyond-the-final-page-1cg0"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: The 36 Stratagems: Beyond the Final Page</span></a></article></div></div>
+<a class="catalog-call" href="catalog.html" data-zh="翻看全部 102 篇 →">Browse all 102 posts →</a></section>
+<section id="route" class="section"><p class="folio" data-zh="贰　 /　 五站">02　/　FIVE STOPS</p><details><summary data-zh="五篇串起这一年">My year in five posts</summary><div class="nodes picks"><article class="milestone"><time datetime="2026-05-20">05/20</time><h3 data-zh="从一张账单开始">It started with a bill</h3><p data-zh="五月，每跑一步测试就发一张截图。后来发现，网页结构里已经有大部分答案。">A steep API bill prompted a switch from sending screenshots at every step to reading page structure for routine web tasks. Vision stayed in reserve for exceptions.</p><a href="https://dev.to/xulingfeng/i-cut-my-ai-test-automation-cost-by-300x-by-ditching-vision-models-4go7"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: I Cut My AI Test Automation Cost by 300x by Ditching Vision Models</span></a></article><article class="milestone"><time datetime="2026-06-21">06/21</time><h3 data-zh="写完十五篇，回头看看">After fifteen stories</h3><p data-zh="最早是想把测试经验说清楚，后来写完了一组虚构故事。读者的一句评论，让我认出了自己一直想写的那种人。">The author looks back on trading little-read tutorials for 15 stories, readers’ reactions and plans for a book. He distinguishes fictional plots from real failure patterns and his own experience of being flagged on DEV.</p><a href="https://dev.to/xulingfeng/15-ai-stories-later-some-honest-words-o9j"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: 15 AI Stories Later, Some Honest Words</span></a></article><article class="milestone"><time datetime="2026-09-22">09/22</time><h3 data-zh="十五年 QA，重新当新人">Starting over in QA</h3><p data-zh="换工作后，熟悉的判断不见得适用。我在这篇也提起一条旧评论：小说里的一个时间矛盾，我竟然看了三十多遍还没看出来。">Two weeks into a new AI agent job, the 15-year QA veteran sees how a slower process leaves room to think and why agents need the judgment behind the settings, as in Mark’s story. A reader catches a one-year versus five-year discrepancy he missed in over 30 reviews, and he pauses the final six stories to learn the business.</p><a href="https://dev.to/xulingfeng/two-weeks-in-a-15-year-qa-veteran-back-to-being-the-new-guy-39g3"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: Two Weeks In: A 15-Year QA Veteran, Back to Being the New Guy</span></a></article><article class="milestone"><time datetime="2026-11-26">11/26</time><h3 data-zh="又坐下来做手测">Back to manual testing</h3><p data-zh="五月问的是怎么少做重复操作。到十一月，我又从一张很短的缺陷单想起：报告写得短，不等于发现它没费功夫。">The author of an AI testing framework went back to manual testing and filed terse bug reports. He reminds developers that a rough report can hide painstaking work and that a hard-to-reproduce bug merits a second look with the tester.</p><a href="https://dev.to/thethirdcup/i-built-ai-test-automation-today-i-went-back-to-manual-testing-mlh"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: I Built AI Test Automation. Today, I Went Back to Manual Testing.</span></a></article><article class="milestone"><time datetime="2026-12-09">12/09</time><h3 data-zh="翻到自己的文章就跳过">The posts I skipped</h3><p data-zh="十二月回读第三杯的客稿。Sylwia 写没空洗的衣服，Shubhra 写客满的咖啡馆和接不了请求的 API。这些不是我的故事。">This chronological roundup of real DEV guest posts ranges from a replacement coffee machine that lost the pickup cue to AI code that took 30 seconds to write and three hours to debug. The fictional Half-Protocol asks why only the owner is missing from the guestbook.</p><a href="https://dev.to/thethirdcup/the-third-cup-our-stories-so-far-4nfi"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: The Third Cup: Our Stories, So Far</span></a></article></div></details></section>
+<section id="checkpoints" class="section"><p class="folio" data-zh="叁　 /　 吧台账本">03　/　THE BARTENDER’S LEDGER</p><h2 data-zh="《三十六计》如何写完">Writing the 36 Stratagems</h2><p class="intro" data-zh="每写六篇就停下来回看。后来，连回顾本身也成了小说。">Every six stories, I stopped to look back. Eventually, even the check-ins became part of the fiction.</p><details open><summary data-zh="6 → 12 → 18 → 24 → 30 → 完结">6 → 12 → 18 → 24 → 30 → Epilogue</summary><div class="nodes sequence"><article class="milestone"><time datetime="2026-07-06">07/06</time><h3 data-zh="06 / 放下旧套路">06 / A different kind of win</h3><p data-zh="让角色自己走一步，而不是总等系统坏了才有人叫他回来。">Six stories in, the author explains why he pauses at milestones and why he moved on from the previous 15-story series. The stories worked individually, but too often the system broke, the hero got called back and everyone finally saw their worth.</p><a href="https://dev.to/xulingfeng/6-stories-6-people-16-of-the-way-an-honest-check-in-on-the-36-stratagems-series-55ci"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: 6 Stories, 6 People, 1/6 of the Way — An Honest Check-In on the 36 Stratagems Series</span></a></article><article class="milestone"><time datetime="2026-07-13">07/13</time><h3 data-zh="12 / 换一个人入场">12 / A change of lead</h3><p data-zh="用一场模拟访谈回看写法；静音频道那篇，主角从 Leo 换成了 Mark。">Twelve stories into the Thirty-Six Stratagems, a mock interview explores characters, pacing and blind spots before revealing DaoMa as the journalist. The author reflects on how his characters shape him and how readers’ analyses help him see his own work more clearly.</p><a href="https://dev.to/xulingfeng/12-stories-in-and-a-journalist-came-to-interview-me-45f5"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: 12 Stories In, and a Journalist Came to Interview Me</span></a></article><article class="milestone"><time datetime="2026-07-26">07/26</time><h3 data-zh="18 / 停下来一周">18 / Taking a week off</h3><p data-zh="写到一半精力见底。不追日更，也没有因为一篇短文更受关注，就把连载改成另一种写法。">Exhausted halfway through the series, the author took a week off and stopped writing late at night. A 20-minute post about bugs and layoffs outdrew several stories, but he stuck with his six returning characters and loose 36-story outline, working out details as he went.</p><a href="https://dev.to/xulingfeng/18-stories-6-characters-18-to-go-a-half-time-check-in-on-the-36-stratagems-ih0"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: 18 Stories, 6 Characters, 18 to Go — A Half-Time Check-In on the 36 Stratagems</span></a></article><article class="milestone"><time datetime="2026-08-13">08/13</time><h3 data-zh="24 / 让吧台人数杯子">24 / Counting cups</h3><p data-zh="把阶段总结写成虚构账本，数故事，也留意那些坐下或经过的人。">In this 24-story retrospective, the fictional owner tells how he took over an empty café while out of work, learned to brew coffee and gradually got people talking. At closing time before dawn, each of the 24 cups he wipes dry stands for a story.</p><a href="https://dev.to/xulingfeng/24-cups-36-seats-the-bartenders-ledger-40aj"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: 24 Cups, 36 Seats — The Bartender&#x27;s Ledger</span></a></article><article class="milestone"><time datetime="2026-09-11">09/11</time><h3 data-zh="30 / 多出来一份文件">30 / A file nobody wrote</h3><p data-zh="让小说里的半协议 AI 回看已经发生的事，保留一份还说不清来路的文件。">At the 30-story mark, the fictional Half-Protocol connects the six characters’ moves in episodes 25–30. An extra file leaves a mystery for the final six stories.</p><a href="https://dev.to/xulingfeng/stratagems-thirty-records-in-the-ai-found-a-file-nobody-wrote-2lil"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: Stratagems: Thirty Records In, the AI Found a File Nobody Wrote</span></a></article><article class="milestone"><time datetime="2026-11-20">11/20</time><h3 data-zh="完结 / 留下三个问题">Epilogue / Three questions</h3><p data-zh="吧台人关灯收书，半协议 AI 的三个问题都没得到回答。">In the fictional afterword, Half-Protocol reviews all 36 stories and asks why it was shown them, why it exists and whether it can be free. Without answering, the bartender pulls the plug, turns out the lights, shelves The 36 Stratagems and takes down an unnamed book.</p><a href="https://dev.to/xulingfeng/after-the-thirty-six-stratagems-three-questions-gb1"><span data-zh="读 DEV 原文 ↗">Read on DEV ↗</span><span class="sr-only">: After the Thirty-Six Stratagems: Three Questions</span></a></article></div></details></section>
 
-<footer>基于 2026 年 12 月 31 日核对的 DEV 作者目录。原文链接需联网。<br><a href="catalog.html">翻看全部 102 篇 ↗</a> · <a href="https://dev.to/xulingfeng">许凌峰的 DEV 主页 ↗</a></footer>
+<footer><p data-zh="许凌峰 · 2026 年 12 月 31 日的年鉴快照。原文以 DEV 发布的英文为准。">Xu Lingfeng · A snapshot taken on December 31, 2026. Original posts on DEV are in English.</p><a href="https://dev.to/xulingfeng" data-zh="我的 DEV 主页 ↗">My DEV profile ↗</a></footer>
 </main>
 <script>
-"use strict";
+'use strict';
+const params = new URLSearchParams(location.search);
+const root = document.documentElement;
+const toggle = document.querySelector('#language');
+const copy = Array.from(document.querySelectorAll('[data-zh]'), el => [el, el.textContent]);
+const labels = Array.from(document.querySelectorAll('[data-label]'), el => [el, el.getAttribute('aria-label')]);
+const pictures = Array.from(document.querySelectorAll('[data-alt]'), el => [el,el.alt]);
+const localLinks = Array.from(document.querySelectorAll('a[href^="catalog.html"], a[href^="index.html"]'));
+const titleEN = document.title;
+let zh = params.get('lang') === 'zh';
+let onLocale = () => {};
+function remember(values) {
+  if (!location.href || typeof history === 'undefined') return;
+  const url = new URL(location.href);
+  for (const [key,value] of Object.entries(values)) {
+    if (value) url.searchParams.set(key,value); else url.searchParams.delete(key);
+  }
+  try { history.replaceState(null,'',url.href); } catch { /* Standalone file viewers may restrict history. */ }
+}
+function setLocale(){
+  root.lang = zh ? 'zh-CN' : 'en';
+  document.title = zh ? (document.querySelector('#filters') ? '文章索引 · 我在 DEV 的第一年' : '我在 DEV 的第一年 · 2026') : titleEN;
+  toggle.textContent = zh ? 'English' : '中文';
+  toggle.lang = zh ? 'en' : 'zh-CN';
+  toggle.setAttribute('aria-label',zh?'Switch to English':'切换到中文');
+  for(const [el,en] of copy) el.textContent = zh ? el.dataset.zh : en;
+  for(const [el,en] of labels) el.setAttribute('aria-label',zh ? el.dataset.label : en);
+  for(const [el,en] of pictures) el.alt=zh?el.dataset.alt:en;
+  for(const link of localLinks){
+    const url = new URL(link.href,location.href);
+    if(zh) url.searchParams.set('lang','zh'); else url.searchParams.delete('lang');
+    link.href = url.pathname.split('/').pop()+url.search+url.hash;
+  }
+  onLocale();
+}
+toggle.addEventListener('click',()=>{zh=!zh;setLocale();remember({lang:zh?'zh':''});});
+
 const issueControls = document.querySelector('#issue-controls');
 const issueFooter = document.querySelector('#issue-footer');
 const issueStatus = document.querySelector('#issue-status');
@@ -90,31 +316,86 @@ const issueButtons = Array.from(document.querySelectorAll('[data-issue]'));
 const issues = Array.from(document.querySelectorAll('[data-issue-page]'));
 if (issueButtons.length && issueButtons.length === issues.length) {
   let selected = 0;
+  const seasons = ['spring','summer','summer','summer','autumn','autumn','autumn','winter'];
+  const weatherButtons = Array.from(document.querySelectorAll('[data-weather]'));
+  const paths = Array.from(document.querySelectorAll('[data-path]'));
+  const panels = Array.from(document.querySelectorAll('[data-panel]'));
+  const viewer=document.querySelector('#painting');
+  document.querySelectorAll('.enlarge').forEach(button=>button.addEventListener('click',()=>{
+    const img=button.querySelector('img');
+    const full=viewer.querySelector('img');
+    full.src=img.src;full.alt=img.alt;
+    viewer.querySelector('#painting-title').textContent=`${img.alt} · ${zh?'查士标':'Zha Shibiao'} · 1684`;
+    viewer.querySelector('a').href=`https://www.clevelandart.org/art/${button.dataset.art}`;
+    viewer.showModal();
+  }));
+  function choosePath(name){
+    paths.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.path===name)));
+    panels.forEach(p=>{p.hidden=p.dataset.panel!==name;});
+  }
+  function describeIssue(){
+    const monthName=['May','June','July','August','September','October','November','December'][selected];
+    issueStatus.textContent=`${zh?`${selected+5} 月`:monthName} · 0${selected+1} / 08`;
+    const art=document.querySelector('#window-art');
+    if(art) art.setAttribute('aria-label',zh?'四季窗景：一杯咖啡、一卷书，窗外远山与归舟。':'A coffee and a scroll beside a round window overlooking hills and a little boat.');
+  }
   function showIssue(index) {
     selected = Math.max(0, Math.min(issues.length - 1, index));
     issues.forEach((page, i) => { page.hidden = i !== selected; });
     issueButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
     previousIssue.setAttribute('aria-disabled', String(selected === 0));
     nextIssue.setAttribute('aria-disabled', String(selected === issues.length - 1));
-    issueStatus.textContent = `${selected + 5} 月 · ${String(selected + 1).padStart(2, '0')} / ${String(issues.length).padStart(2, '0')}`;
+    root.dataset.season = seasons[selected];
+    weatherButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.weather===seasons[selected])));
+    describeIssue();
+    remember({month:issueButtons[selected].dataset.issue});
   }
   issueButtons.forEach((button, i) => {
-    button.addEventListener('click', () => showIssue(i));
+    button.addEventListener('click', () => {showIssue(i);revealLeaf();});
     button.addEventListener('keydown', event => {
       const target = {ArrowLeft:i - 1, ArrowRight:i + 1, Home:0, End:issues.length - 1}[event.key];
       if (target === undefined) return;
       event.preventDefault();
       showIssue(target);
       issueButtons[selected].focus();
+      revealLeaf();
     });
   });
-  previousIssue.addEventListener('click', () => showIssue(selected - 1));
-  nextIssue.addEventListener('click', () => showIssue(selected + 1));
-  const requested = new URLSearchParams(location.search).get('month');
+  function revealLeaf(){
+    const box=issueFooter.getBoundingClientRect();
+    if(box.top<0 || box.bottom+Math.min(260,innerHeight*.45)>innerHeight) {
+      const anchor=innerHeight>560?issueControls:issueFooter;
+      anchor.scrollIntoView({block:'start'});
+    }
+  }
+  previousIssue.addEventListener('click', () => {showIssue(selected - 1);revealLeaf();});
+  nextIssue.addEventListener('click', () => {showIssue(selected + 1);revealLeaf();});
+  const stage=document.querySelector('.issue-stage');
+  let start=null;
+  stage.addEventListener('pointerdown',e=>{
+    start=e.isPrimary && e.pointerType==='touch' && !e.target.closest('a,button') ? e : null;
+  });
+  stage.addEventListener('pointercancel',()=>{start=null;});
+  stage.addEventListener('pointerup',e=>{
+    if(!start || start.pointerId!==e.pointerId) return;
+    const dx=e.clientX-start.clientX, dy=e.clientY-start.clientY;
+    start=null;
+    if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.6) showIssue(selected+(dx<0?1:-1));
+  });
+  weatherButtons.forEach(b=>b.addEventListener('click',()=>{
+    choosePath('sky');
+    showIssue(seasons.indexOf(b.dataset.weather));
+  }));
+  paths.forEach(b=>b.addEventListener('click',()=>choosePath(b.dataset.path)));
+  choosePath('sky');
+  document.querySelector('.season-picker').hidden=false;
+  document.querySelector('.paths').hidden=false;
+  const requested = params.get('month');
   showIssue(issueButtons.findIndex(button => button.dataset.issue === requested));
+  onLocale=describeIssue;
+  setLocale();
   issueControls.hidden = issueFooter.hidden = false;
 }
 
 </script>
-</body>
-</html>
+</body></html>

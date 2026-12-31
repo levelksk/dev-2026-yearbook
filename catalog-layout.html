@@ -1,0 +1,10 @@
+<section id="archive" class="section">
+<p class="intro" data-zh="按首发时间（UTC）排列。收录我个人和以第三杯名义发布的文章，不含客稿。">My posts in publication order (UTC), including those I wrote for The Third Cup. Guest posts are not included.</p>
+<form class="filters" id="filters" role="search" hidden>
+<label><span data-zh="搜索标题或简注">Search titles and notes</span><input id="query" type="search" placeholder="QA, Lena, SQLite…" autocomplete="off"></label>
+<label><span data-zh="月份">Month</span><select id="month"><option value="" data-zh="所有月份">All months</option>{{MONTHS}}</select></label>
+<label><span data-zh="DEV 系列">DEV series</span><select id="series"><option value="" data-zh="所有系列">All series</option>{{SERIES}}</select></label>
+<label class="check"><input type="checkbox" id="summaries"><span data-zh="只看总结与复盘">Retrospectives only</span></label><button type="reset" data-zh="清空筛选">Reset filters</button></form>
+<p class="count" id="count" role="status">102 posts</p><p id="empty" hidden data-zh="换个词或清空筛选再试。">Try another word or reset the filters.</p>
+<ol id="entries" class="entries">{{ENTRIES}}</ol>
+<nav id="pagination" class="issue-footer" aria-label="Search pages" data-label="结果翻页" hidden><button id="page-prev" type="button" data-zh="← 上一页">← Previous</button><span id="page-label" role="status"></span><button id="page-next" type="button" data-zh="下一页 →">Next →</button></nav></section>

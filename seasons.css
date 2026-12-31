@@ -1,0 +1,48 @@
+/* Spring is also the standalone SVG fallback. */
+[data-season="summer"] #window-art .in-summer,
+[data-season="autumn"] #window-art .in-autumn,
+[data-season="winter"] #window-art .in-winter { display:inline }
+:is([data-season="summer"],[data-season="autumn"],[data-season="winter"]) #window-art .in-spring,
+:is([data-season="summer"],[data-season="autumn"]) #window-art .plum-flowers,
+[data-season="summer"] #window-art .plum-wood { display:none }
+
+[data-season="summer"] #window-art {
+  --wa-sky:#97ddd5; --wa-far:#99cbb1; --wa-mid:#60b494;
+  --wa-ridge:#297963; --wa-haze:#a0cd83; --wa-shore:#408661; --wa-water:#97d8c2;
+}
+[data-season="autumn"] #window-art {
+  --wa-sky:#ffba66; --wa-far:#f1b95e; --wa-mid:#df8844;
+  --wa-ridge:#9b4933; --wa-haze:#f1b653; --wa-shore:#b06033; --wa-water:#f6d290;
+}
+[data-season="winter"] #window-art {
+  --wa-sky:#a0c1d4; --wa-far:#94acbc; --wa-mid:#718da1;
+  --wa-ridge:#354e63; --wa-haze:#c4d8dc; --wa-shore:#435e70; --wa-water:#b1ccd4;
+}
+#window-art #sky stop:first-child { stop-color:var(--wa-sky,#ffd8a0) }
+#window-art #hill stop:first-child { stop-color:var(--wa-ridge,#547565) }
+#window-art #hill stop:last-child { stop-color:var(--wa-haze,#b6c6a9) }
+#window-art [fill="#d3bb93"] { fill:var(--wa-far,#d3bb93) }
+#window-art [fill="#a1b3a0"] { fill:var(--wa-mid,#a1b3a0) }
+#window-art [fill="#608270"] { fill:var(--wa-shore,#608270) }
+#window-art [fill="#dbe0c6"] { fill:var(--wa-water,#dbe0c6) }
+[data-season="winter"] #window-art #pine path[fill] { fill:#263f4c }
+
+@media (prefers-reduced-motion:no-preference) {
+  #window-art .coffee-steam path { animation:wa-wisp 3.6s ease-in-out infinite alternate }
+  #window-art .coffee-steam path + path { animation-delay:-2s; animation-duration:2.9s }
+  #window-art .willow-sway { transform-origin:165px 57px; animation:wa-sway 4s ease-in-out infinite alternate }
+  #window-art .dragonfly-hover { animation:wa-hover 3s ease-in-out infinite alternate }
+  #window-art .maple-drift { animation:wa-drift 5s ease-in-out infinite alternate }
+  #window-art .snowfall > * { animation:wa-snow 7s linear infinite; animation-delay:-2s }
+  #window-art .snowfall > :nth-child(even) { animation-delay:-5s; animation-duration:9s }
+  #window-art .snowfall > :nth-child(3n) { animation-delay:-1s; animation-duration:6s }
+  @keyframes wa-wisp { to { transform:translate(3px,-9px); opacity:.48 } }
+  @keyframes wa-sway { to { transform:rotate(-2deg) } }
+  @keyframes wa-hover { to { transform:translate(8px,-7px) } }
+  @keyframes wa-drift { to { transform:translate(-7px,11px) } }
+  @keyframes wa-snow {
+    0% { opacity:0; transform:translate(6px,-19px) }
+    25%,75% { opacity:1 }
+    100% { opacity:0; transform:translate(-6px,19px) }
+  }
+}

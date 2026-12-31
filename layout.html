@@ -1,96 +1,23 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en" data-season="spring">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>我在 DEV 的第一年 · 2026</title>
-<style>
-{{DESIGN}}
-</style>
+<title>{{TITLE}}</title>
+<style>{{DESIGN}}</style>
 </head>
 <body>
 <header class="masthead"><div class="wrap">
-<div class="edition-bar"><div class="brand"><b>叁</b> 第三杯 <small>THE THIRD CUP</small></div><nav aria-label="年鉴目录"><a href="#checkpoints">连载手记</a><a href="catalog.html">文章索引 ↗</a></nav></div>
-<div class="cover"><div class="cover-copy"><p class="folio">许凌峰 · 二〇二六年卷</p><h1>我在 <em>DEV</em> 的<br>第一年<span class="seal" aria-hidden="true">年鉴</span></h1><p class="deck">五月，我写下第一篇测试笔记。<br>十二月，我翻到咖啡馆的文章列表，<br>遇到自己的文章，就跳过去。</p><a class="start-reading" href="#timeline">入座，展开年卷　↓</a></div>
-<figure class="cafe-door"><p class="door-sign">开卷有声</p><p class="couplet couplet-first">一盏咖啡听旧事</p><p class="couplet couplet-second">半开书卷见新章</p>
-<div class="cafe-scene">{{WINDOW}}</div><figcaption>THE THIRD CUP <span>·</span> WINDOW SEAT</figcaption></figure></div>
+<div class="edition-bar"><div class="brand"><b lang="zh-CN">叁</b><span data-zh="第三杯">The Third Cup</span></div><nav>{{NAV}}<button id="language" type="button" lang="zh-CN">中文</button></nav></div>
+{{COVER}}
 </div></header>
 <main class="wrap">
-<section id="timeline" class="section"><div class="section-head"><div><p class="folio">壹　 /　 MAY — DEC 2026</p><h2>一卷八折</h2></div><p class="intro">每月一篇，选一枚月签开卷。</p></div>
-<div id="issue-controls" hidden><div class="issue-nav" role="group" aria-label="选择月份">{{ISSUE_TABS}}</div></div>
-<div class="issue-stage">{{ISSUE_PAGES}}</div>
-<div class="issue-footer" id="issue-footer" hidden><button id="issue-prev" type="button">← 上一个月</button><span id="issue-status" role="status"></span><button id="issue-next" type="button">下一个月 →</button></div></section>
-<section id="route" class="section"><p class="folio">贰　 /　 FIVE STOPS</p><details><summary>五篇串起这一年</summary><div class="nodes picks">{{FEATURED}}</div></details></section>
-<section id="checkpoints" class="section"><p class="folio">叁 / THE BARTENDER’S LEDGER</p><h2>《三十六计》如何写完</h2><p class="intro">这些不是年底重写的总结。每篇都留下了写到那个节点时的想法；24 篇、30 篇和完结后记则把回看本身写进了小说。</p><details open><summary>6 → 12 → 18 → 24 → 30 → 完结</summary><div class="nodes sequence">{{CHECKPOINTS}}</div></details></section>
-<section id="archive" class="section"><p class="intro">按 DEV 首发日期排列（UTC）。含本人以第三杯名义发布的文章，不含草稿和其他作者的文章。</p>
-<form class="filters" id="filters" role="search" hidden>
-<label>搜索标题或简注<input id="query" type="search" placeholder="例如：手测、Lena、SQLite" autocomplete="off"></label>
-<label>月份<select id="month"><option value="">所有月份</option>{{MONTHS}}</select></label>
-<label>DEV 系列<select id="series"><option value="">所有系列</option>{{SERIES}}</select></label>
-<label class="check"><input type="checkbox" id="summaries">只看总结与相关复盘</label><button type="reset">清空筛选</button>
-</form>
-<p class="count" id="count" role="status">显示 102 / 102 篇</p><p id="empty" hidden>没有找到符合条件的文章，可以清空筛选或换个词。</p>
-<ol id="entries" class="entries">{{ENTRIES}}</ol>
-<nav id="pagination" class="issue-footer" aria-label="结果翻页" hidden><button id="page-prev" type="button">← 上一页</button><span id="page-label" role="status"></span><button id="page-next" type="button">下一页 →</button></nav>
-</section>
-<footer>基于 2026 年 12 月 31 日核对的 DEV 作者目录。原文链接需联网。<br><a href="catalog.html">翻看全部 102 篇 ↗</a> · <a href="https://dev.to/xulingfeng">许凌峰的 DEV 主页 ↗</a></footer>
+{{CONTENT}}
+<footer><p data-zh="许凌峰 · 2026 年 12 月 31 日的年鉴快照。原文以 DEV 发布的英文为准。">Xu Lingfeng · A snapshot taken on December 31, 2026. Original posts on DEV are in English.</p><a href="https://dev.to/xulingfeng" data-zh="我的 DEV 主页 ↗">My DEV profile ↗</a></footer>
 </main>
 <script>
-"use strict";
-const form = document.querySelector('#filters');
-const query = document.querySelector('#query');
-const month = document.querySelector('#month');
-const series = document.querySelector('#series');
-const summaries = document.querySelector('#summaries');
-const count = document.querySelector('#count');
-const empty = document.querySelector('#empty');
-const entries = Array.from(document.querySelectorAll('.entry'));
-const normalize = text => text.normalize('NFKC').toLowerCase().trim();
-const haystacks = entries.map(entry => normalize(entry.textContent));
-const pagination = document.querySelector('#pagination');
-const pagePrev = document.querySelector('#page-prev');
-const pageNext = document.querySelector('#page-next');
-const pageLabel = document.querySelector('#page-label');
-const initialMonth = new URLSearchParams(location.search).get('month');
-let pageNumber = 0;
-const pageSize = 12;
-if (/^(0[5-9]|1[0-2])$/.test(initialMonth || '')) {
-  month.value = initialMonth;
-  document.querySelector('#back-to-scroll').href = `index.html?month=${initialMonth}#timeline`;
-}
-function filter(){
-  const words=normalize(query.value).split(/\s+/).filter(Boolean);
-  const results=entries.filter(({dataset:d},i)=>{
-    return (!month.value||d.month===month.value)&&(!series.value||d.series===series.value)&&(!summaries.checked||d.summary==='1')&&words.every(word=>haystacks[i].includes(word));
-  });
-  const pages=Math.max(1,Math.ceil(results.length/pageSize));
-  pageNumber=Math.max(0,Math.min(pageNumber,pages-1));
-  const start=pageNumber*pageSize;
-  const shown=new Set(results.slice(start,start+pageSize));
-  entries.forEach(entry=>{entry.hidden=!shown.has(entry);});
-  count.textContent=results.length?`共 ${results.length} 篇 · 正在看第 ${start+1}–${start+shown.size} 篇`:'没有符合条件的文章';
-  empty.hidden=results.length!==0;
-  pagination.hidden=pages===1;
-  pageLabel.textContent=`第 ${pageNumber+1} / ${pages} 页`;
-  pagePrev.setAttribute('aria-disabled',String(pageNumber===0));
-  pageNext.setAttribute('aria-disabled',String(pageNumber===pages-1));
-}
-function refilter(){pageNumber=0;filter();}
-function turn(button, by){
-  if(button.getAttribute('aria-disabled')==='true') return;
-  pageNumber+=by;filter();
-  count.focus();
-}
-count.tabIndex=-1;
-pagePrev.addEventListener('click',()=>turn(pagePrev,-1));
-pageNext.addEventListener('click',()=>turn(pageNext,1));
-form.addEventListener('input',refilter);
-form.addEventListener('change',refilter);
-form.addEventListener('reset',()=>setTimeout(refilter,0));
-form.addEventListener('submit',event=>event.preventDefault());
-form.hidden=false;
-filter();
-{{ISSUE_JS}}
+'use strict';
+{{COMMON}}
+{{SCRIPT}}
 </script>
-</body>
-</html>
+</body></html>

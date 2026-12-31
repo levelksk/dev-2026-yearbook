@@ -7,7 +7,7 @@ const page = readFileSync(join(__dirname,'index.html'),'utf8');
 const catalog = readFileSync(join(__dirname,'catalog.html'),'utf8');
 assert(!page.includes('class="entry"'));
 const entries = Array.from(catalog.matchAll(/<li class="entry" data-month="(\d+)" data-series="(\d+)" data-summary="([01])">(.*?)<\/li>/gs),
-  ([,month,series,summary,body])=>({dataset:{month,series,summary},textContent:body.replace(/<[^>]+>/g,' '),hidden:false}));
+  ([,month,series,summary,body])=>({dataset:{month,series,summary},textContent:body.replace(/<[^>]+>/g,' '),hidden:false,querySelectorAll:()=>Array.from(body.matchAll(/data-zh="([^"]+)"/g),m=>node({zh:m[1]}))}));
 const links = Array.from(catalog.matchAll(/class="entry"[^>]*>.*?<h3><a href="([^"]+)"/gs),m=>m[1]);
 assert.equal(entries.length,102);
 assert.equal(new Set(links).size,102);
@@ -30,18 +30,28 @@ for(const tab of tabs) assert(page.includes(`href="catalog.html?month=${tab.data
 for (const id of ['controls','footer','status','prev','next']) elements['#issue-'+id]=node();
 for (const id of ['pagination','page-prev','page-next','page-label','back-to-scroll','count']) elements['#'+id]=node();
 const groups={'.entry':entries,'[data-issue]':tabs,'[data-issue-page]':issues,'[data-filter-month]':monthLinks};
+const root=node();
+elements['#issue-footer'].getBoundingClientRect=()=>({top:30,bottom:80});
+for (const id of ['#language','.season-picker','.paths','#window-art','.issue-stage']) elements[id]=node();
+const weather=groups['[data-weather]']=['spring','summer','autumn','winter'].map(x=>node({weather:x}));
+const paths=groups['[data-path]']=['sky','earth','people'].map(x=>node({path:x}));
+const panels=groups['[data-panel]']=['sky','earth','people'].map(x=>node({panel:x}));
+const sample=node({zh:'中文说明'}); sample.textContent='English note';
+groups['[data-zh]']=[sample];
 const tasks=[];
 function run(html,search){vm.runInNewContext(html.match(/<script>([\s\S]+)<\/script>/)[1],{
-  document:{querySelector:s=>elements[s],querySelectorAll:s=>groups[s]||[]},
+  document:{documentElement:root,querySelector:s=>elements[s],querySelectorAll:s=>groups[s]||[]},
   setTimeout:f=>tasks.push(f),
-  location:{search},URLSearchParams,
+  location:{search},URLSearchParams,innerHeight:800,
 });}
 run(catalog,'?month=07');
 const visible=()=>entries.filter(e=>!e.hidden).length;
 assert.equal(elements['#filters'].hidden,false);
-assert.equal(visible(),12); assert.match(elements['#count'].textContent,/共 22 篇/);
+assert.equal(visible(),12); assert.match(elements['#count'].textContent,/of 22 posts/);
 assert.equal(elements['#back-to-scroll'].href,'index.html?month=07#timeline');
 elements['#page-next'].events.click();assert.equal(visible(),10);
+elements['#language'].events.click();assert.equal(root.lang,'zh-CN');assert.equal(visible(),10);assert.equal(sample.textContent,'中文说明');
+assert.equal(elements['#back-to-scroll'].href,'index.html?month=07&lang=zh#timeline');
 elements['#series'].value='41202'; listeners.change(); assert.equal(visible(),12);assert.match(elements['#count'].textContent,/共 20 篇.*1–12/);
 elements['#summaries'].checked=true; listeners.change(); assert.equal(visible(),3);
 elements['#query'].value='不存在的搜索短语'; listeners.input(); assert.equal(visible(),0); assert.equal(elements['#empty'].hidden,false);
@@ -51,8 +61,13 @@ tasks.shift()(); assert.equal(visible(),12);assert.match(elements['#count'].text
 elements['#query'].value='ＳＱＬｉｔｅ'; listeners.input(); assert(visible()>0&&visible()<102);
 let prevented=false; listeners.submit({preventDefault:()=>{prevented=true}}); assert(prevented);
 const selected = ()=>issues.findIndex(e=>!e.hidden);
-run(page,'?month=07'); assert.equal(selected(),2);
+run(page,'?month=07&lang=zh'); assert.equal(selected(),2);assert.equal(root.lang,'zh-CN');assert.equal(root.dataset.season,'summer');
+for(const button of weather){button.events.click();assert.equal(root.dataset.season,button.dataset.weather);}
+paths[2].events.click();assert.equal(panels[2].hidden,false);assert.equal(panels[0].hidden,true);
+elements['#language'].events.click();assert.equal(panels[2].hidden,false);assert.equal(root.lang,'en');
+sample.textContent='English note';
 run(page,'');
+assert.equal(root.lang,'en');assert.equal(root.dataset.season,'spring');
 assert.equal(selected(),0); assert.equal(elements['#issue-prev'].attrs['aria-disabled'],'true');
 elements['#issue-prev'].events.click(); assert.equal(selected(),0);
 elements['#issue-next'].events.click(); assert.equal(selected(),1);
@@ -60,4 +75,14 @@ tabs[1].events.keydown({key:'End',preventDefault(){}}); assert.equal(selected(),
 assert.equal(tabs[7].attrs['aria-pressed'],'true'); assert.equal(elements['#issue-next'].attrs['aria-disabled'],'true');
 elements['#issue-next'].events.click(); assert.equal(selected(),7);
 tabs[2].events.click(); assert.equal(selected(),2);
-console.log('PASS: story page contains no catalog rows; 102 unique articles, initial month routing, 12 per page, filters, reset, keyboard and restored issue.');
+const gestures=elements['.issue-stage'].events;
+const finger={isPrimary:true,pointerType:'touch',pointerId:1,clientX:150,clientY:40,target:{closest:()=>null}};
+gestures.pointerdown(finger);gestures.pointerup({...finger,clientX:30});assert.equal(selected(),3);
+gestures.pointerdown(finger);gestures.pointerup({...finger,clientX:50,clientY:240});assert.equal(selected(),3);
+assert.equal((catalog.match(/<p data-zh="[^"]+">[^<]+<\/p>/g)||[]).length>=102,true);
+for(const html of [page,catalog]){
+  assert(html.includes('<html lang="en"'));
+  const ids=Array.from(html.matchAll(/\sid="([^"]+)"/g),m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length);
+}
+console.log('PASS: bilingual notes, language and page retention, seasons, paths, unique IDs, catalog filters, reset, keyboard and month navigation.');
