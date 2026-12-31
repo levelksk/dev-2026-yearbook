@@ -1,6 +1,8 @@
 const el=id=>document.getElementById(id);
 const canvas=el('paper'), ctx=canvas.getContext('2d');
 const note=el('memory'),poem=el('poem'),save=el('save-card'),statusLine=el('card-status');
+const sign=el('signature'),openPNG=el('show-png'),viewer=el('png-viewer'),pngImage=el('png-image');
+let customWork=false,customVerse=false;
 const seasons=[...document.querySelectorAll('[data-quarter]')];
 const works=[...document.querySelectorAll('[data-leaf]')];
 const palette=[['春','Spring','#8e392f',0],['夏','Summer','#276350',2],['秋','Autumn','#934621',5],['冬','Winter','#36566c',7]];
@@ -18,40 +20,83 @@ let work=palette[season][3],verse=season,frame=0;
 const text=(en,cn)=>zh?cn:en;
 const serif='Georgia, "Songti SC", SimSun, serif',sans='Arial, "Microsoft YaHei", sans-serif';
 const seg=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
-const chars=s=>seg?Array.from(seg.segment(s),v=>v.segment):Array.from(s);
+function chars(s,cap=Infinity){
+  const result=[];
+  if(seg){
+    for(const item of seg.segment(s)){result.push(item.segment);if(result.length>=cap)break;}
+  }else{
+    for(const c of s){
+      const last=result.at(-1)||'';
+      if(last && (/^[\p{M}\p{Emoji_Modifier}\u200d\uFE0F]$/u.test(c)||last.endsWith('\u200d')||(/^\p{Regional_Indicator}$/u.test(last)&&/^\p{Regional_Indicator}$/u.test(c))))result[result.length-1]+=c;
+      else{if(result.length>=cap)break;result.push(c);}
+    }
+  }
+  return result;
+}
+const opening=/^[（《「『【“‘〈〔(\[]/u,closing=/^[，。！？、；：）》」』】”’〉〕…,.!?:;)\]]/u;
 function linesFor(s,width){
   const lines=[];
   for(const line of s.split('\n')){
-    let row='';
-    for(const token of line.match(/[a-zA-Z0-9’'_-]+|\s+|[^a-zA-Z0-9’'\s_-]+/gu)||[]){
-      if(row && /^[a-zA-Z0-9]/.test(token) && ctx.measureText(row+token).width>width){lines.push(row.trimEnd());row='';}
-      for(const ch of chars(token)){
-        if(row && ctx.measureText(row+ch).width>width){lines.push(row.trimEnd());row='';}
-        if(row||ch.trim())row+=ch;
+    const glyphs=chars(line.trim());
+    if(!glyphs.length){lines.push('');continue;}
+    const word=g=>/^[\p{Script=Latin}0-9’'_-]/u.test(g||'');
+    let pos=0;
+    while(pos<glyphs.length){
+      let end=pos;
+      while(end<glyphs.length&&ctx.measureText(glyphs.slice(pos,end+1).join('')).width<=width)end++;
+      if(end===pos)end++;
+      if(end<glyphs.length){
+        let cut=end;
+        while(cut>pos && word(glyphs[cut-1]) && word(glyphs[cut]))cut--;
+        if(cut>pos)end=cut;
+        // Keep closing marks with the preceding word and opening marks with the next.
+        while(end>pos+1&&(closing.test(glyphs[end])||opening.test(glyphs[end-1]))){
+          end--;
+          let start=end;
+          while(start>pos&&word(glyphs[start])&&word(glyphs[start-1]))start--;
+          if(start>pos)end=start;
+        }
+        const rest=glyphs.slice(end).join('').trimStart();
+        if(chars(rest).length===1 && end>pos+2){
+          let start=end-1;
+          while(start>pos+1&&(!glyphs[start].trim()||closing.test(glyphs[start])||word(glyphs[start])&&word(glyphs[start-1])))start--;
+          if(!word(glyphs[start-1])&&!opening.test(glyphs[start-1])&&ctx.measureText(glyphs.slice(start).join('')).width<=width)end=start;
+        }
       }
+      lines.push(glyphs.slice(pos,end).join('').trimEnd());
+      pos=end;while(pos<glyphs.length&&!glyphs[pos].trim())pos++;
     }
-    lines.push(row.trimEnd());
   }
   return lines;
 }
 function draw(){
   frame=0;
   const [cn,en,color]=palette[season], image=works[work].querySelector('img');
-  const value=note.value.trim(),size=chars(note.value.slice(0,1200)).length;
-  const over=size>160||note.value.length>1200;
-  save.disabled=true;statusLine.textContent='';
-  el('limit').textContent=(over?'160+':size)+' / 160';el('limit').classList.toggle('over',over);
-  note.setAttribute('aria-invalid',String(over));
+  const units=chars(note.value,321),signed=chars(sign.value,65);
+  const size=units.length,over=size>160,badSign=signed.length>32;
+  const value=units.slice(0,160).join('').trim(),signature=signed.slice(0,32).join('').trim();
+  save.disabled=openPNG.disabled=true;statusLine.textContent='';
+  const artwork=works[work].querySelector('span');
+  const name=artwork.dataset.zh+' · '+artwork.dataset.enTitle;
+  if(el('chosen-art').textContent!==name)el('chosen-art').textContent=name;
   el('credit').href='https://www.clevelandart.org/art/'+works[work].dataset.leaf;
   el('verse-note').textContent=verse<0?'':verses[verse][0]+' '+verses[verse][1];
   seasons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===season)));
   works.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===work)));
-  const memory=over?'':value;
   ctx.font=`44px ${serif}`;
-  let rows=linesFor(memory,1020);
-  const tall=rows.length>10;
-  if(tall)rows=[];
-  const quoteY=980+Math.max(2,rows.length)*61;
+  const allRows=value?linesFor(units.join('').trim(),1020):[];
+  const tall=allRows.length>10,invalid=over||tall||badSign;
+  const rows=over?linesFor(value,1020).slice(0,10):allRows.slice(0,10);
+  const unitsLabel=size>=321?'320+':String(size),lineLabel=size>=321?'≥'+allRows.length:allRows.length;
+  el('limit').textContent=text(`${unitsLabel}/160 characters · ${lineLabel}/10 lines`,`${unitsLabel}/160 字 · ${lineLabel}/10 行`);
+  el('sign-limit').textContent=`${signed.length>=65?'64+':signed.length}/32`;
+  note.setAttribute('aria-invalid',String(over||tall));sign.setAttribute('aria-invalid',String(badSign));
+  const explain=over?text('Please shorten your note to 160 characters.','请将回忆缩短到 160 字以内。'):tall?text(`Your note takes ${allRows.length} lines. Remove a line break or shorten it to fit 10.`,`排版后共 ${allRows.length} 行，请减少换行或缩短到 10 行以内。`):'';
+  const signError=badSign?text('Use 32 characters or fewer for your signature.','署名请控制在 32 字以内。'):'';
+  el('note-error').textContent=explain;el('sign-error').textContent=signError;
+  el('proof-error').textContent=invalid?text('Partial preview only. Your full text is still in the editor.','这里只预览能放下的部分，完整内容仍在输入框里。'):'';
+  const signY=986+Math.max(2,rows.length)*61;
+  const quoteY=signY+(signature?70:0);
   canvas.height=quoteY+(verse<0?152:350);
   const H=canvas.height;
   ctx.fillStyle='#fff7e6';ctx.fillRect(0,0,1200,H);
@@ -70,6 +115,7 @@ function draw(){
   label('MY 2026    /    我想记住的那一天',84,939,`bold 27px ${sans}`,color);
   if(!value&&!over)label(text('Your memory will appear here…','你写下的那件事，会留在这里。'),84,1022,`italic 38px ${serif}`,'#876e54');
   rows.forEach((line,i)=>label(line,84,1017+61*i,`44px ${serif}`,'#372b24'));
+  if(signature)label('— '+signature,1116,signY+26,`italic 35px ${serif}`,color,'right',1020);
   line(quoteY);
   if(verse>=0){
     const [zhLine,enLine,who,author]=verses[verse];
@@ -79,31 +125,48 @@ function draw(){
   }
   label('查士标  ·  Zha Shibiao, 1684     /     The Cleveland Museum of Art     /     '+works[work].dataset.leaf+'  ·  CC0',84,H-62,`23px ${sans}`,'#72553e');
   if(!ready)statusLine.textContent=text('Waiting for the painting. If it fails to load, choose another.','正在等画作载入，如未显示请换一幅。');
-  else if(over||tall)statusLine.textContent=text('Please keep your note to 160 characters and 10 lines. Nothing will be cut off.','请缩短到 160 字、10 行以内，不会自动截断原文。');
+  else if(invalid)statusLine.textContent=explain||signError;
   else if(!value)statusLine.textContent=text('Write a line to enable download.','写下一句话，就能保存了。');
-  else save.disabled=false;
+  else save.disabled=openPNG.disabled=false;
 }
-function scheduleDraw(){save.disabled=true;if(!frame)frame=requestAnimationFrame(draw);}
+function scheduleDraw(){save.disabled=openPNG.disabled=true;if(!frame)frame=requestAnimationFrame(draw);}
 function refresh(){
   note.placeholder=text('I still remember the afternoon when…','我还记得那天下午……');
   poem.replaceChildren(...verses.map((v,i)=>new Option(zh?v[2]:v[3].split(' · ')[1],String(i))),new Option(text('No verse','不加诗句'),'-1'));
   poem.value=String(verse);scheduleDraw();
 }
-seasons.forEach((b,i)=>b.addEventListener('click',()=>{season=i;work=palette[i][3];verse=i;refresh();}));
+function pairSeason(){
+  if(!customWork)work=palette[season][3];
+  if(!customVerse)verse=season;
+  refresh();
+}
+seasons.forEach((b,i)=>b.addEventListener('click',()=>{if(season!==i){season=i;pairSeason();}}));
+el('restore').addEventListener('click',()=>{customVerse=customWork=false;pairSeason();});
 works.forEach((b,i)=>{
-  b.addEventListener('click',()=>{work=i;scheduleDraw();});
+  const title=b.querySelector('span');title.dataset.enTitle=title.textContent;
+  b.addEventListener('click',()=>{work=i;customWork=true;scheduleDraw();});
   b.querySelector('img').addEventListener('load',()=>{if(i===work)scheduleDraw();});
 });
 note.addEventListener('input',scheduleDraw);
-poem.addEventListener('change',()=>{verse=Number(poem.value);scheduleDraw();});
+sign.addEventListener('input',scheduleDraw);
+el('remove-sign').addEventListener('click',()=>{sign.value='';scheduleDraw();sign.focus();});
+poem.addEventListener('change',()=>{verse=Number(poem.value);customVerse=true;scheduleDraw();});
 el('erase').addEventListener('click',()=>{note.value='';scheduleDraw();note.focus();});
+openPNG.addEventListener('click',()=>{
+  if(openPNG.disabled)return;
+  try{
+    const data=canvas.toDataURL('image/png');if(!data.startsWith('data:image/png;'))throw Error();
+    pngImage.src=data;viewer.showModal();
+  }catch{statusLine.textContent=text('Could not open the PNG. Try the download button.','图片无法打开，请尝试下载按钮。');}
+});
+viewer.addEventListener('close',()=>pngImage.removeAttribute('src'));
 save.addEventListener('click',()=>{
   if(save.disabled)return;
   const a=document.createElement('a');a.download='my-2026-'+seasons[season].dataset.quarter+'.png';
   try{
     a.href=canvas.toDataURL('image/png');if(!a.href.startsWith('data:image/png;'))throw Error();
     document.body.append(a);a.click();a.remove();
-    statusLine.textContent=text('Download requested. If needed, press and hold the image to save it.','已请求下载。如浏览器未保存，可长按卡片试试。');
+    statusLine.textContent=text('Download requested. If it didn’t save, choose “Open PNG” below the download button.','已请求下载。如果没有保存，请点「打开 PNG，长按保存」。');
   }catch{statusLine.textContent=text('Image export failed. Try another browser.','图片导出失败，请尝试其他浏览器。');}
 });
 onLocale=refresh;setLocale();document.querySelector('.desk').hidden=false;
