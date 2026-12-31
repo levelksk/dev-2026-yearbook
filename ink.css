@@ -1,0 +1,17 @@
+.paths .ink-switch{margin-left:auto;align-self:center;color:var(--muted);font-size:.85rem;border:0;background:none;gap:8px;padding:6px 3px;min-height:44px}
+.paths .ink-switch[aria-pressed]{background:transparent;color:var(--muted)}
+.ink-switch i{width:32px;height:18px;border-radius:12px;background:#877567;display:flex;padding:3px}
+.ink-switch i:before{content:'';border-radius:50%;width:12px;height:12px;background:#fffcf4}
+.ink-switch[aria-pressed=true] i{background:#356254;justify-content:flex-end}
+.cafe-scene,.enlarge{position:relative;isolation:isolate}
+.enlarge span[aria-hidden]{z-index:2}
+.issue-nav button{transition:none}
+.ink-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:multiply}
+.ink-field.wash{mix-blend-mode:normal}
+.issue-nav button[aria-pressed=true]:before{content:'';position:absolute;bottom:6px;left:12%;width:76%;height:4px;background:#ffe6ab;opacity:.88;clip-path:polygon(0 60%,4% 34%,21% 18%,40% 31%,53% 6%,76% 17%,98% 43%,90% 55%,100% 70%,53% 73%,28% 100%,39% 73%,6% 88%);transform-origin:left}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-ink=off]) .issue-nav button[aria-pressed=true]:before{animation:brush-mark .42s cubic-bezier(.16,.75,.25,1) both}
+ @keyframes brush-mark{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+html[data-ink=off] #window-art *,html[data-ink=off] .issue-copy{animation:none!important}
+@media(max-width:680px){.paths .ink-switch{grid-column:1/-1;flex-direction:row;justify-self:end;min-height:44px;padding:0}.paths{row-gap:0;padding-bottom:0}.issue-nav button[aria-pressed=true]:before{bottom:2px}}

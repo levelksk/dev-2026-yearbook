@@ -121,7 +121,9 @@ def main():
     def render(file, title, nav, hero, content, script, parts):
         page = load('layout.html')
         data = {'TITLE':title, 'NAV':nav, 'COVER':hero, 'CONTENT':load(content), 'COMMON':load('locale.js'), 'SCRIPT':load(script),
-                'DESIGN':load('edition.css')+'\n'+load('bilingual.css')+('\n'+load('seasons.css') if file=='index.html' else ''), **parts}
+                'DESIGN':load('edition.css')+'\n'+load('bilingual.css')+('\n'+load('seasons.css')+'\n'+load('ink.css') if file=='index.html' else ''), **parts}
+        if file=='index.html':
+            data['SCRIPT'] = load('ink.js')+'\n'+data['SCRIPT']
         for key, value in data.items():
             page = page.replace('{{'+key+'}}', value)
         assert not re.search(r'\{\{[A-Z_]+\}\}',page)

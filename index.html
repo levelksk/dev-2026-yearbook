@@ -108,6 +108,24 @@ html[data-season=winter] .masthead{background:linear-gradient(110deg,#fffbf0,#f4
     100% { opacity:0; transform:translate(-6px,19px) }
   }
 }
+
+.paths .ink-switch{margin-left:auto;align-self:center;color:var(--muted);font-size:.85rem;border:0;background:none;gap:8px;padding:6px 3px;min-height:44px}
+.paths .ink-switch[aria-pressed]{background:transparent;color:var(--muted)}
+.ink-switch i{width:32px;height:18px;border-radius:12px;background:#877567;display:flex;padding:3px}
+.ink-switch i:before{content:'';border-radius:50%;width:12px;height:12px;background:#fffcf4}
+.ink-switch[aria-pressed=true] i{background:#356254;justify-content:flex-end}
+.cafe-scene,.enlarge{position:relative;isolation:isolate}
+.enlarge span[aria-hidden]{z-index:2}
+.issue-nav button{transition:none}
+.ink-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:multiply}
+.ink-field.wash{mix-blend-mode:normal}
+.issue-nav button[aria-pressed=true]:before{content:'';position:absolute;bottom:6px;left:12%;width:76%;height:4px;background:#ffe6ab;opacity:.88;clip-path:polygon(0 60%,4% 34%,21% 18%,40% 31%,53% 6%,76% 17%,98% 43%,90% 55%,100% 70%,53% 73%,28% 100%,39% 73%,6% 88%);transform-origin:left}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-ink=off]) .issue-nav button[aria-pressed=true]:before{animation:brush-mark .42s cubic-bezier(.16,.75,.25,1) both}
+ @keyframes brush-mark{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+html[data-ink=off] #window-art *,html[data-ink=off] .issue-copy{animation:none!important}
+@media(max-width:680px){.paths .ink-switch{grid-column:1/-1;flex-direction:row;justify-self:end;min-height:44px;padding:0}.paths{row-gap:0;padding-bottom:0}.issue-nav button[aria-pressed=true]:before{bottom:2px}}
 </style>
 </head>
 <body>
@@ -254,6 +272,7 @@ html[data-season=winter] .masthead{background:linear-gradient(110deg,#fffbf0,#f4
 <button data-path="sky" type="button" aria-controls="sky-panel"><b lang="zh-CN">天</b><span data-zh="时序 · 逐月翻阅">Sky · The seasons</span></button>
 <button data-path="earth" type="button" aria-controls="earth"><b lang="zh-CN">地</b><span data-zh="现场 · 测试与工具">Earth · The workbench</span></button>
 <button data-path="people" type="button" aria-controls="people"><b lang="zh-CN">人</b><span data-zh="相遇 · 人物与读者">People · The café</span></button>
+<button id="ink-switch" class="ink-switch" type="button" hidden aria-pressed="true"><span data-zh="水墨动效">Ink effects</span><i aria-hidden="true"></i></button>
 </div>
 <div id="sky-panel" data-panel="sky"><p class="path-note" data-zh="五月入卷，一月一画。点月签换景，点画看全幅。">One painting for each month, starting in May. Choose a month, then tap the painting to see the full leaf.</p>
 <div id="issue-controls" hidden><div class="issue-nav" role="group" aria-label="Choose a month" data-label="选择月份"><button type="button" data-issue="05" aria-controls="issue-05" aria-pressed="false"><b data-zh="五月">May</b><span data-zh="现场笔记">Field notes</span></button><button type="button" data-issue="06" aria-controls="issue-06" aria-pressed="false"><b data-zh="六月">Jun</b><span data-zh="第一部完结">First series</span></button><button type="button" data-issue="07" aria-controls="issue-07" aria-pressed="false"><b data-zh="七月">Jul</b><span data-zh="写到一半">Halfway</span></button><button type="button" data-issue="08" aria-controls="issue-08" aria-pressed="false"><b data-zh="八月">Aug</b><span data-zh="吧台账本">The ledger</span></button><button type="button" data-issue="09" aria-controls="issue-09" aria-pressed="false"><b data-zh="九月">Sep</b><span data-zh="换一张工位">New desk</span></button><button type="button" data-issue="10" aria-controls="issue-10" aria-pressed="false"><b data-zh="十月">Oct</b><span data-zh="桌边闲聊">Coffee break</span></button><button type="button" data-issue="11" aria-controls="issue-11" aria-pressed="false"><b data-zh="十一月">Nov</b><span data-zh="回到现场">Hands on</span></button><button type="button" data-issue="12" aria-controls="issue-12" aria-pressed="false"><b data-zh="十二月">Dec</b><span data-zh="读者来稿">Guest posts</span></button></div></div>
@@ -307,6 +326,139 @@ function setLocale(){
 }
 toggle.addEventListener('click',()=>{zh=!zh;setLocale();remember({lang:zh?'zh':''});});
 
+// A transient pigment layer. Neither the source image nor the full-size viewer is painted on.
+const ink = (() => {
+  const noop={turn(){},window(){}};
+  const control=document.querySelector('#ink-switch');
+  if (!control || typeof matchMedia!=='function' || typeof requestAnimationFrame!=='function') return noop;
+  const media=matchMedia('(prefers-reduced-motion: reduce)');
+  let enabled=true, active=null, frame=0, last=0, previous=null, marks=[], reveal=null;
+  try{enabled=localStorage.getItem('yearbook-ink')!=='off';}catch{}
+  const allowed=()=>enabled&&!media.matches;
+  function clear(){
+    cancelAnimationFrame(frame);frame=0;
+    if(active)active.canvas.remove();
+    active=null;previous=null;marks=[];reveal=null;last=0;
+  }
+  function sync(){
+    clear();root.dataset.ink=allowed()?'on':'off';
+    control.hidden=media.matches;
+    control.setAttribute('aria-pressed',String(allowed()));
+  }
+  control.addEventListener('click',()=>{
+    enabled=!enabled;sync();
+    try{localStorage.setItem('yearbook-ink',enabled?'on':'off');}catch{}
+  });
+  media.addEventListener?.('change',sync);
+  sync();
+  document.addEventListener('visibilitychange',clear);
+  window.addEventListener('resize',clear);
+  const scene=document.querySelector('.cafe-scene');
+  function attach(host){
+    if(!allowed()||!host)return false;
+    if(active?.host===host)return true;
+    clear();
+    const w=host.clientWidth,h=host.clientHeight;
+    if(w<2||h<2)return false;
+    const canvas=document.createElement('canvas');
+    const ratio=Math.min(1.5,window.devicePixelRatio||1,960/w);
+    canvas.width=Math.ceil(w*ratio);canvas.height=Math.ceil(h*ratio);
+    canvas.className='ink-field';canvas.setAttribute('aria-hidden','true');
+    const ctx=canvas.getContext('2d');if(!ctx)return false;
+    ctx.scale(ratio,ratio);host.append(canvas);
+    active={host,canvas,ctx,w,h};return true;
+  }
+  // Uneven, overlapping contours imitate pigment spreading between paper fibres.
+  function contour(ctx,x,y,rx,ry,seed){
+    ctx.beginPath();
+    const samples=90;
+    for(let i=0;i<samples;i++){
+      const a=i*Math.PI*2/samples;
+      const r=1+.099*Math.sin(a*3+seed)+.063*Math.cos(a*7+seed*4)+.035*Math.sin(a*17+seed*8)+.026*Math.cos(a*37+seed);
+      ctx.lineTo(x+rx*r*Math.cos(a),y+ry*r*Math.sin(a));
+    }
+    ctx.closePath();ctx.fill();
+  }
+  const colors={spring:'#7b372b',summer:'#1e5146',autumn:'#934325',winter:'#213e53'};
+  function animate(now){
+    frame=0;if(!active)return;
+    const {ctx,w,h,canvas}=active;
+    ctx.clearRect(0,0,w,h);
+    if(reveal){
+      const t=Math.min(1,Math.max(0,(now-reveal.time)/780));
+      ctx.fillStyle='#fff2d3';ctx.globalAlpha=.9*(1-t*t);ctx.fillRect(0,0,w,h);
+      ctx.fillStyle=colors[root.dataset.season];
+      for(const [x,y,s] of reveal.seeds){
+        const p=Math.max(0,(t-s*.14)*1.3);
+        ctx.globalAlpha=.19*(1-t);
+        contour(ctx,x*w,y*h,w*p*.92,h*p*1.18,s);
+      }
+      ctx.globalCompositeOperation='destination-out';
+      for(const [x,y,s] of reveal.seeds){
+        const p=Math.max(0,(t-s*.14)*1.3);
+        for(let j=0;j<5;j++){
+          ctx.globalAlpha=.27+j*.11;
+          contour(ctx,x*w,y*h,w*p*(.87-j*.05),h*p*(1.14-j*.06),s+j*.12);
+        }
+      }
+      ctx.globalCompositeOperation='source-over';
+      if(t>=1){reveal=null;canvas.classList.remove('wash');}
+    }
+    marks=marks.filter(m=>now-m.at<1100);
+    for(const m of marks){
+      const t=Math.max(0,(now-m.at)/1100),r=m.size*(.18+Math.sqrt(t)*1.45);
+      ctx.save();ctx.translate(m.x,m.y);ctx.rotate(m.angle);
+      ctx.fillStyle=m.color;
+      for(let j=0;j<5;j++){
+        ctx.globalAlpha=(.085-j*.009)*(1-t)**1.8;
+        contour(ctx,0,0,r*(1+j*.16),r*(.46+j*.13),m.seed+.36*j);
+      }
+      ctx.globalAlpha=.36*(1-t)**2;
+      contour(ctx,0,0,r*.55,r*.17,m.seed);
+      ctx.restore();
+    }
+    ctx.globalAlpha=1;
+    if(reveal||marks.length)frame=requestAnimationFrame(animate);else clear();
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(animate);}
+  function drop(x,y,size,angle){
+    marks.push({x,y,size,angle,at:performance.now(),seed:Math.random()*6,color:colors[root.dataset.season]});
+    if(marks.length>14)marks.shift();schedule();
+  }
+  function bloom(host){
+    if(!attach(host))return;
+    const {w,h}=active;
+    drop(w*.48,h*.54,Math.min(w,h)*.16,-.12);
+    drop(w*.61,h*.46,Math.min(w,h)*.1,.2);
+  }
+  for(const host of [scene,...document.querySelectorAll('.enlarge')]){
+    host.addEventListener('pointermove',e=>{
+      if(e.pointerType==='touch'||!allowed()||performance.now()-last<52)return;
+      const rect=host.getBoundingClientRect();
+      const x=e.clientX-rect.left,y=e.clientY-rect.top;
+      if(active?.host===host && previous && Math.hypot(x-previous.x,y-previous.y)<9)return;
+      if(!attach(host)||reveal)return;
+      const angle=previous?Math.atan2(y-previous.y,x-previous.x):-.24;
+      drop(x,y,12+Math.random()*9,angle);last=performance.now();previous={x,y};
+    },{passive:true});
+    host.addEventListener('pointerleave',()=>{previous=null;});
+  }
+  scene.addEventListener('click',e=>{
+    if(!attach(scene))return;
+    const rect=scene.getBoundingClientRect();
+    const x=e.clientX-rect.left,y=e.clientY-rect.top;
+    drop(x,y,40,-.3);drop(x+16,y-8,19,.27);drop(x-25,y+12,8,.45);
+  });
+  document.querySelector('#painting').addEventListener('close',clear);
+  return {window(){bloom(scene);},turn(page,back){
+    clear();if(!attach(page.querySelector('.enlarge')))return;
+    const seeds=[[.16,.55,0],[.39,.26,1],[.5,.74,2],[.74,.35,3],[.94,.8,4]];
+    if(back)for(const pt of seeds)pt[0]=1-pt[0];
+    active.canvas.classList.add('wash');reveal={time:performance.now(),seeds};
+    animate(reveal.time);
+  }};
+})();
+
 const issueControls = document.querySelector('#issue-controls');
 const issueFooter = document.querySelector('#issue-footer');
 const issueStatus = document.querySelector('#issue-status');
@@ -340,12 +492,14 @@ if (issueButtons.length && issueButtons.length === issues.length) {
     if(art) art.setAttribute('aria-label',zh?'四季窗景：一杯咖啡、一卷书，窗外远山与归舟。':'A coffee and a scroll beside a round window overlooking hills and a little boat.');
   }
   function showIssue(index) {
+    const oldIndex=selected;
     selected = Math.max(0, Math.min(issues.length - 1, index));
     issues.forEach((page, i) => { page.hidden = i !== selected; });
     issueButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
     previousIssue.setAttribute('aria-disabled', String(selected === 0));
     nextIssue.setAttribute('aria-disabled', String(selected === issues.length - 1));
     root.dataset.season = seasons[selected];
+    if (issueFooter.hidden===false && selected!==oldIndex) ink.turn(issues[selected],selected<oldIndex);
     weatherButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.weather===seasons[selected])));
     describeIssue();
     remember({month:issueButtons[selected].dataset.issue});
@@ -385,6 +539,7 @@ if (issueButtons.length && issueButtons.length === issues.length) {
   weatherButtons.forEach(b=>b.addEventListener('click',()=>{
     choosePath('sky');
     showIssue(seasons.indexOf(b.dataset.weather));
+    ink.window();
   }));
   paths.forEach(b=>b.addEventListener('click',()=>choosePath(b.dataset.path)));
   choosePath('sky');

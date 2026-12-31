@@ -31,12 +31,14 @@ if (issueButtons.length && issueButtons.length === issues.length) {
     if(art) art.setAttribute('aria-label',zh?'四季窗景：一杯咖啡、一卷书，窗外远山与归舟。':'A coffee and a scroll beside a round window overlooking hills and a little boat.');
   }
   function showIssue(index) {
+    const oldIndex=selected;
     selected = Math.max(0, Math.min(issues.length - 1, index));
     issues.forEach((page, i) => { page.hidden = i !== selected; });
     issueButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
     previousIssue.setAttribute('aria-disabled', String(selected === 0));
     nextIssue.setAttribute('aria-disabled', String(selected === issues.length - 1));
     root.dataset.season = seasons[selected];
+    if (issueFooter.hidden===false && selected!==oldIndex) ink.turn(issues[selected],selected<oldIndex);
     weatherButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.weather===seasons[selected])));
     describeIssue();
     remember({month:issueButtons[selected].dataset.issue});
@@ -76,6 +78,7 @@ if (issueButtons.length && issueButtons.length === issues.length) {
   weatherButtons.forEach(b=>b.addEventListener('click',()=>{
     choosePath('sky');
     showIssue(seasons.indexOf(b.dataset.weather));
+    ink.window();
   }));
   paths.forEach(b=>b.addEventListener('click',()=>choosePath(b.dataset.path)));
   choosePath('sky');
