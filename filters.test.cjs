@@ -9,6 +9,8 @@ const postcard = readFileSync(join(__dirname,'postcard.html'),'utf8');
 for(const html of [page,catalog,postcard])assert.match(html,/<footer><p data-zh="Xu Lingfeng · /);
 assert.match(page,/data-zh="Xu Lingfeng · 二〇二六年卷"/);
 assert(page.includes('href="postcard.html?season=winter"') && page.includes('id="your-page"'));
+assert(page.includes('href="#your-page" data-zh="给自己的 2026 写张明信片 ↓">Make your own 2026 postcard ↓'));
+assert(page.indexOf('href="#your-page"')<page.indexOf('id="timeline"'));
 assert.equal(new Set(Array.from(postcard.matchAll(/data-leaf="([\d.]+)"/g),m=>m[1])).size,8);
 assert.equal((postcard.match(/data:image\/webp;base64,/g)||[]).length,8);
 assert.equal((postcard.match(/data-quarter=/g)||[]).length,4);
