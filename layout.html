@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我在 DEV 的第一年 · 2026</title>
+<style>
+:root{color-scheme:light;--paper:#faf6ee;--ink:#26231e;--muted:#615b52;--line:#c8baa5;--accent:#803921;--surface:#fffdf8;font-family:system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #803921;outline-offset:4px}.wrap{max-width:1040px;margin:auto;padding:0 clamp(18px,5vw,52px)}.masthead{background:#29241e;color:#fff8e9;padding:clamp(30px,7vw,88px) 0 clamp(27px,5vw,58px);border-bottom:5px solid #a45737}.masthead a{color:#ffe4ac}.kicker{font-weight:700;letter-spacing:.12em;margin:0 0 8px}.hero-title{font-family:Georgia,"Songti SC",SimSun,serif;font-size:clamp(2rem,6vw,4.6rem);line-height:1.15;margin:5px 0 22px}.deck{max-width:42em;color:#f0e7d8;font-size:clamp(1rem,2vw,1.13rem)}.quicklinks{display:flex;flex-wrap:wrap;gap:7px 22px;margin:24px 0 0;padding:0;list-style:none}.data-line{color:#efcf99;font-size:.9rem}.section{padding:32px 0 26px;border-bottom:1px solid var(--line)}.section h2{font:700 clamp(1.55rem,4vw,2.2rem)/1.25 Georgia,"Songti SC",SimSun,serif;margin:0 0 12px}.intro{color:var(--muted);max-width:45em;margin:0 0 20px}.nodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.milestone{background:var(--surface);border:1px solid var(--line);padding:15px 18px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}.milestone.lead{border-left:4px solid var(--accent)}.milestone h3{margin:0;font-size:1.13rem}.milestone time,.entry-meta{font-size:.84rem;color:var(--muted)}.milestone p{margin:5px 0 10px}.milestone a{margin-top:auto}.sequence{column-gap:18px}details{border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:700;padding:4px 0 12px}.filters{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:8px 14px;margin-top:15px}.filters label{display:grid;gap:4px;min-width:0;font-size:.88rem}.filters :is(input[type=search],select,button){font:inherit;min-width:0;padding:7px 8px;border:1px solid #867967;background:var(--surface);color:var(--ink);border-radius:4px}.filters .check{display:flex;align-items:center;gap:8px}.filters button{width:max-content;cursor:pointer}.count{color:var(--muted);margin:12px 0 5px}.entries{padding:0;list-style:none;margin:0}.entry{padding:14px 0;border-top:1px solid var(--line)}.entry h3{font-size:1.06rem;margin:3px 0 4px;overflow-wrap:anywhere}.entry p{margin:0;overflow-wrap:anywhere}.entry-meta span{margin-left:8px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}footer{padding:18px 0 30px;font-size:.85rem;color:var(--muted)}[hidden]{display:none!important}@media(max-width:620px){.nodes,.filters{grid-template-columns:1fr}.entry-meta span{display:block;margin:0}}
+{{DESIGN}}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="wrap">
+<div class="edition-bar"><p class="kicker">第三杯 <span>/</span> 许凌峰的个人年鉴</p><nav aria-label="年鉴目录"><a href="#checkpoints">连载手记</a><a href="catalog.html">文章索引 ↗</a></nav></div>
+<div class="cover"><div class="cover-copy"><p class="folio">二〇二六 · 五月至十二月</p><h1 class="hero-title">我在 DEV 的<br><em>第一年</em></h1><p class="deck">五月，我从一张测试账单写起。六月写完十五个故事，又接着写《三十六计》。到十二月，我翻到第三杯的文章列表，遇到自己的就跳过。</p><a class="start-reading" href="#timeline">入座，展开年卷 <span aria-hidden="true">↓</span></a></div>
+<figure class="cafe-door"><p class="door-sign">开卷有声</p><p class="couplet couplet-first">一盏咖啡听旧事</p><p class="couplet couplet-second">半开书卷见新章</p>
+<div class="cafe-scene" aria-hidden="true"><svg viewBox="0 0 420 280" width="420" height="280" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="lamp"><stop stop-color="#f7c780" stop-opacity=".77"/><stop offset="1" stop-color="#f7c780" stop-opacity="0"/></radialGradient><linearGradient id="counter" x2="0" y2="1"><stop stop-color="#9b613b"/><stop offset="1" stop-color="#46281f"/></linearGradient></defs>
+<path fill="#241c18" d="M0 0h420v280H0z"/><path fill="#30221b" d="M11 10h398v259H11z"/><circle cx="213" cy="107" r="138" fill="url(#lamp)"/>
+<rect x="66" y="36" width="288" height="167" rx="80" fill="#172923" stroke="#865838" stroke-width="7"/><circle cx="272" cy="81" r="25" fill="#e0b975" opacity=".8"/>
+<path d="M72 149q60-57 112-25t91 1q38-28 74 2v73H72z" fill="#354038"/><path d="M72 168q55-40 98-18t97 5q46-27 82 2v42H72z" fill="#25312b"/>
+<g stroke="#a17b53" stroke-width="3" opacity=".8"><path d="M210 39v161M70 116h280M120 51v131m180-131v131"/></g><path d="M0 202h420v70H0z" fill="url(#counter)"/><path d="M0 209h420M0 248h420" stroke="#c69062" stroke-opacity=".4"/>
+<g transform="translate(65 182) rotate(-7 65 35)"><path d="M8 16h126v47H8z" fill="#ead5ae" stroke="#a3794e"/><path d="M8 17a8 8 0 0 0 0 46m127-46a8 8 0 0 1 0 46M9 13v55m124-55v55" fill="none" stroke="#68402c" stroke-width="6" stroke-linecap="round"/><path d="M22 32h95m-95 9h67m-67 9h77" stroke="#805738" opacity=".6"/><path d="M103 49h10v10h-10z" fill="#a13d2d"/></g>
+<g transform="translate(235 160)"><ellipse cx="62" cy="72" rx="69" ry="11" fill="#301e17" opacity=".6"/><ellipse cx="55" cy="65" rx="63" ry="11" fill="#ead6ad"/><path d="M91 28c42-12 42 32-1 29" fill="none" stroke="#ddc39c" stroke-width="7"/><path d="M9 21h91c0 31-19 43-45 43S9 52 9 21z" fill="#e8d2a7"/><ellipse cx="54.5" cy="21" rx="45" ry="11" fill="#f3dfb5"/><ellipse cx="54.5" cy="22" rx="39" ry="8" fill="#9e5730"/><path d="M54 26c-22-9 1-9 0-3 2-7 19-6 0 3z" fill="#f5deaf"/><path class="steam" d="M46 5c-17-20 20-19 4-42m13 42c-13-15 16-20 6-34" fill="none" stroke="#ffe4ad" stroke-width="2" stroke-linecap="round" opacity=".55"/></g>
+</svg></div><figcaption>THE THIRD CUP <span>·</span> WINDOW SEAT</figcaption></figure></div>
+</div></header>
+<main class="wrap">
+<section id="timeline" class="section"><div class="section-head"><div><p class="folio">壹 / THE YEAR SCROLL</p><h2>一卷八折</h2></div><p class="intro">点一枚月签，展开那个月的一篇。也可以顺着卷轴，慢慢翻。</p></div>
+<div id="issue-controls" hidden><div class="issue-nav" role="group" aria-label="选择月份">{{ISSUE_TABS}}</div></div>
+<div class="issue-stage">{{ISSUE_PAGES}}</div>
+<div class="issue-footer" id="issue-footer" hidden><button id="issue-prev" type="button">← 上一个月</button><span id="issue-status" role="status"></span><button id="issue-next" type="button">下一个月 →</button></div></section>
+<section id="route" class="section"><p class="folio">贰 / FIVE STOPS</p><h2>五篇串起这一年</h2><div class="nodes picks">{{FEATURED}}</div></section>
+<section id="checkpoints" class="section"><p class="folio">叁 / THE BARTENDER’S LEDGER</p><h2>《三十六计》如何写完</h2><p class="intro">这些不是年底重写的总结。每篇都留下了写到那个节点时的想法；24 篇、30 篇和完结后记则把回看本身写进了小说。</p><details open><summary>6 → 12 → 18 → 24 → 30 → 完结</summary><div class="nodes sequence">{{CHECKPOINTS}}</div></details></section>
+<section id="archive" class="section"><p class="intro">按 DEV 首发日期排列（UTC）。含本人以第三杯名义发布的文章，不含草稿和其他作者的文章。</p>
+<form class="filters" id="filters" role="search" hidden>
+<label>搜索标题或简注<input id="query" type="search" placeholder="例如：手测、Lena、SQLite" autocomplete="off"></label>
+<label>月份<select id="month"><option value="">所有月份</option>{{MONTHS}}</select></label>
+<label>DEV 系列<select id="series"><option value="">所有系列</option>{{SERIES}}</select></label>
+<label class="check"><input type="checkbox" id="summaries">只看总结与相关复盘</label><button type="reset">清空筛选</button>
+</form>
+<p class="count" id="count" role="status">显示 102 / 102 篇</p><p id="empty" hidden>没有找到符合条件的文章，可以清空筛选或换个词。</p>
+<ol id="entries" class="entries">{{ENTRIES}}</ol>
+<nav id="pagination" class="issue-footer" aria-label="结果翻页" hidden><button id="page-prev" type="button">← 上一页</button><span id="page-label" role="status"></span><button id="page-next" type="button">下一页 →</button></nav>
+</section>
+<footer>基于 2026 年 12 月 31 日核对的 DEV 作者目录。原文链接需联网。<br><a href="catalog.html">翻看全部 102 篇 ↗</a> · <a href="https://dev.to/xulingfeng">许凌峰的 DEV 主页 ↗</a></footer>
+</main>
+<script>
+"use strict";
+const form = document.querySelector('#filters');
+const query = document.querySelector('#query');
+const month = document.querySelector('#month');
+const series = document.querySelector('#series');
+const summaries = document.querySelector('#summaries');
+const count = document.querySelector('#count');
+const empty = document.querySelector('#empty');
+const entries = Array.from(document.querySelectorAll('.entry'));
+const normalize = text => text.normalize('NFKC').toLowerCase().trim();
+const haystacks = entries.map(entry => normalize(entry.textContent));
+const pagination = document.querySelector('#pagination');
+const pagePrev = document.querySelector('#page-prev');
+const pageNext = document.querySelector('#page-next');
+const pageLabel = document.querySelector('#page-label');
+const initialMonth = new URLSearchParams(location.search).get('month');
+let pageNumber = 0;
+const pageSize = 12;
+if (/^(0[5-9]|1[0-2])$/.test(initialMonth || '')) {
+  month.value = initialMonth;
+  document.querySelector('#back-to-scroll').href = `index.html?month=${initialMonth}#timeline`;
+}
+function filter(){
+  const words=normalize(query.value).split(/\s+/).filter(Boolean);
+  const results=entries.filter(({dataset:d},i)=>{
+    return (!month.value||d.month===month.value)&&(!series.value||d.series===series.value)&&(!summaries.checked||d.summary==='1')&&words.every(word=>haystacks[i].includes(word));
+  });
+  const pages=Math.max(1,Math.ceil(results.length/pageSize));
+  pageNumber=Math.max(0,Math.min(pageNumber,pages-1));
+  const start=pageNumber*pageSize;
+  const shown=new Set(results.slice(start,start+pageSize));
+  entries.forEach(entry=>{entry.hidden=!shown.has(entry);});
+  count.textContent=results.length?`共 ${results.length} 篇 · 正在看第 ${start+1}–${start+shown.size} 篇`:'没有符合条件的文章';
+  empty.hidden=results.length!==0;
+  pagination.hidden=pages===1;
+  pageLabel.textContent=`第 ${pageNumber+1} / ${pages} 页`;
+  pagePrev.setAttribute('aria-disabled',String(pageNumber===0));
+  pageNext.setAttribute('aria-disabled',String(pageNumber===pages-1));
+}
+function refilter(){pageNumber=0;filter();}
+function turn(button, by){
+  if(button.getAttribute('aria-disabled')==='true') return;
+  pageNumber+=by;filter();
+  count.focus();
+}
+count.tabIndex=-1;
+pagePrev.addEventListener('click',()=>turn(pagePrev,-1));
+pageNext.addEventListener('click',()=>turn(pageNext,1));
+form.addEventListener('input',refilter);
+form.addEventListener('change',refilter);
+form.addEventListener('reset',()=>setTimeout(refilter,0));
+form.addEventListener('submit',event=>event.preventDefault());
+form.hidden=false;
+filter();
+{{ISSUE_JS}}
+</script>
+</body>
+</html>
