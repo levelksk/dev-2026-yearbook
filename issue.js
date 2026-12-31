@@ -38,7 +38,10 @@ if (issueButtons.length && issueButtons.length === issues.length) {
     previousIssue.setAttribute('aria-disabled', String(selected === 0));
     nextIssue.setAttribute('aria-disabled', String(selected === issues.length - 1));
     root.dataset.season = seasons[selected];
-    if (issueFooter.hidden===false && selected!==oldIndex) ink.turn(issues[selected],selected<oldIndex);
+    if (issueFooter.hidden===false && selected!==oldIndex) {
+      stage.classList?.add('interacted');
+      ink.turn(issues[selected],issues[oldIndex],selected,selected<oldIndex);
+    }
     weatherButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.weather===seasons[selected])));
     describeIssue();
     remember({month:issueButtons[selected].dataset.issue});
