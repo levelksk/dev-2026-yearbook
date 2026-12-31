@@ -6,7 +6,7 @@ The Third Cup café is the setting. Read the Chinese Spring Festival couplet wit
 
 ## Run locally
 
-Open `index.html` in a browser. Keep `catalog.html` and the `art/` folder alongside it. Both pages work offline; external DEV and museum links require an internet connection.
+Open `index.html` in a browser. Keep `catalog.html`, `postcard.html` and `art/` alongside it. All three pages work offline; external DEV and museum links require an internet connection.
 
 To rebuild with Python 3.10+ and test with Node.js 18+:
 
@@ -21,8 +21,12 @@ No packages, accounts, API keys, or build services are required. The test covers
 
 - `articles.json`: a curated snapshot from December 31, 2026, containing public DEV article titles, URLs, UTC publication dates, series, and short editorial notes; 19 entries are tagged as retrospectives or related reviews.
 - `notes-01.json` and `notes-52.json`: English notes matched to the post numbers. Chinese notes are in `articles.json`.
-- `build.py` combines the HTML templates, CSS, `window.svg` and JavaScript into two independent static pages. No API calls or analytics are needed at runtime.
-- `index.html`, `catalog.html` and `art/`: generated pages and local artwork for static hosting.
+- `build.py` combines the HTML templates, CSS, `window.svg` and JavaScript into three static pages. No API calls or analytics are needed at runtime.
+- `index.html`, `catalog.html`, `postcard.html` and `art/`: generated pages and local artwork for static hosting.
+
+## The Last Page Is Yours
+
+The final section and the December entry lead to a local postcard maker. Choose a season, one of eight album leaves, an optional classical Chinese verse with an original English gloss, and a personal memory. The card preserves your own wording. Notes are not submitted, placed in URLs, or saved to browser storage by the site. Keep the downloaded PNG private or share it yourself. The images are embedded on the postcard page for offline canvas export.
 
 ## Art credits
 

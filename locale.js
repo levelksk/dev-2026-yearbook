@@ -4,7 +4,7 @@ const toggle = document.querySelector('#language');
 const copy = Array.from(document.querySelectorAll('[data-zh]'), el => [el, el.textContent]);
 const labels = Array.from(document.querySelectorAll('[data-label]'), el => [el, el.getAttribute('aria-label')]);
 const pictures = Array.from(document.querySelectorAll('[data-alt]'), el => [el,el.alt]);
-const localLinks = Array.from(document.querySelectorAll('a[href^="catalog.html"], a[href^="index.html"]'));
+const localLinks = Array.from(document.querySelectorAll('a[href^="catalog.html"], a[href^="index.html"], a[href^="postcard.html"]'));
 const titleEN = document.title;
 let zh = params.get('lang') === 'zh';
 let onLocale = () => {};
@@ -18,7 +18,7 @@ function remember(values) {
 }
 function setLocale(){
   root.lang = zh ? 'zh-CN' : 'en';
-  document.title = zh ? (document.querySelector('#filters') ? '文章索引 · 我在 DEV 的第一年' : '我在 DEV 的第一年 · 2026') : titleEN;
+  document.title = zh ? (document.querySelector('#memory') ? '最后一页，留给你 · 2026' : document.querySelector('#filters') ? '文章索引 · 我在 DEV 的第一年' : '我在 DEV 的第一年 · 2026') : titleEN;
   toggle.textContent = zh ? 'English' : '中文';
   toggle.lang = zh ? 'en' : 'zh-CN';
   toggle.setAttribute('aria-label',zh?'Switch to English':'切换到中文');

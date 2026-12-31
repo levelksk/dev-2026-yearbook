@@ -5,6 +5,14 @@ const vm = require('node:vm');
 
 const page = readFileSync(join(__dirname,'index.html'),'utf8');
 const catalog = readFileSync(join(__dirname,'catalog.html'),'utf8');
+const postcard = readFileSync(join(__dirname,'postcard.html'),'utf8');
+for(const html of [page,catalog,postcard])assert.match(html,/<footer><p data-zh="Xu Lingfeng · /);
+assert.match(page,/data-zh="Xu Lingfeng · 二〇二六年卷"/);
+assert(page.includes('href="postcard.html?season=winter"') && page.includes('id="your-page"'));
+assert.equal(new Set(Array.from(postcard.matchAll(/data-leaf="([\d.]+)"/g),m=>m[1])).size,8);
+assert.equal((postcard.match(/data:image\/webp;base64,/g)||[]).length,8);
+assert.equal((postcard.match(/data-quarter=/g)||[]).length,4);
+assert.doesNotMatch(postcard.split('<script>')[1],/fetch\(|XMLHttpRequest|sessionStorage|localStorage|sendBeacon/);
 assert(!page.includes('class="entry"'));
 const entries = Array.from(catalog.matchAll(/<li class="entry" data-month="(\d+)" data-series="(\d+)" data-summary="([01])">(.*?)<\/li>/gs),
   ([,month,series,summary,body])=>({dataset:{month,series,summary},textContent:body.replace(/<[^>]+>/g,' '),hidden:false,querySelectorAll:()=>Array.from(body.matchAll(/data-zh="([^"]+)"/g),m=>node({zh:m[1]}))}));

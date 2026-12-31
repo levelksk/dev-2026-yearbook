@@ -1,3 +1,4 @@
+import base64
 import html
 import json
 import re
@@ -81,7 +82,7 @@ def main():
     def path(items):
         return ''.join(story(n, heading, articles[n][4]) for n,heading in items)
 
-    tabs, pages = [], []
+    tabs, pages, cards = [], [], []
     leaves = [(3,'Boating in Spring Water','春水泛舟'),(4,'The Stream of Wuling','武陵溪'),
               (9,'Pleasure in a Mountain Brook','山溪清趣'),(12,'Shibiao Waiting for the Moon','士标待月'),
               (7,'Landscape with Artist on a Bridge','桥上观山'),(6,'Traveling in Autumn Mountains','秋山行旅'),
@@ -98,12 +99,15 @@ def main():
         acc = f'1955.37.{leaf}'
         image = f'art/{acc}.webp'
         assert (ROOT/image).is_file()
+        encoded = base64.b64encode((ROOT/image).read_bytes()).decode('ascii')
+        cards.append(f'<button type="button" data-leaf="{acc}" aria-pressed="false"><img alt="" src="data:image/webp;base64,{encoded}">{pair(art_en, art_zh)}</button>')
+        invitation = '<a class="last-link" href="postcard.html?season=winter" data-zh="最后一页，留给你 →">The last page is yours →</a>' if m=='12' else ''
         tabs.append(f'<button type="button" data-issue="{m}" aria-controls="issue-{m}" aria-pressed="false">{pair(en_names[i][:3],cn_names[i],"b")}{pair(theme,tag)}</button>')
         pages.append(f'<article class="issue" id="issue-{m}" data-issue-page="{m}"><div class="issue-copy">'
                      f'<p class="issue-meta"><time datetime="{when}">{when.replace("-", ".")}</time> · {pair(theme,tag)}</p>'
                      f'{pair(title_en,heading,"h3")}<p class="issue-deck">{pair(line,desc)}</p><div class="issue-links">'
                      f'<a class="read-primary" href="{E(url)}" title="{E(title)}">{pair("Read on DEV ↗","读这一篇 ↗")}</a>'
-                     f'<a class="month-link" href="catalog.html?month={m}" data-filter-month="{m}">{pair(f"All {tally} posts →",f"翻本月 {tally} 篇 →")}</a></div></div>'
+                     f'<a class="month-link" href="catalog.html?month={m}" data-filter-month="{m}">{pair(f"All {tally} posts →",f"翻本月 {tally} 篇 →")}</a></div>{invitation}</div>'
                      f'<figure class="leaf"><button class="enlarge" type="button" aria-haspopup="dialog" data-art="{acc}">'
                      f'<img src="{image}" alt="{E(art_en)}" data-alt="{E(art_zh)}"><span aria-hidden="true">⤢</span>'
                      f'<span class="sr-only" data-zh="放大画作">Enlarge painting</span></button>'
@@ -124,6 +128,9 @@ def main():
                 'DESIGN':load('edition.css')+'\n'+load('bilingual.css')+('\n'+load('seasons.css')+'\n'+load('ink.css') if file=='index.html' else ''), **parts}
         if file=='index.html':
             data['SCRIPT'] = load('ink.js')+'\n'+data['SCRIPT']
+            data['CONTENT'] += load('invitation.html')
+        if file!='catalog.html':
+            data['DESIGN']+='\n'+load('postcard.css')
         for key, value in data.items():
             page = page.replace('{{'+key+'}}', value)
         assert not re.search(r'\{\{[A-Z_]+\}\}',page)
@@ -142,7 +149,10 @@ def main():
                'MONTHS':''.join(f'<option value="{i+5:02}" data-zh="{cn_names[i]}">{name}</option>' for i,name in enumerate(en_names)),
                'SERIES':''.join(f'<option value="{k}">{E(v)}</option>' for k,v in series.items())+'<option value="0" data-zh="未归入系列">Standalone</option>',
                'ENTRIES':'\n'.join(listing(n,row) for n,row in articles.items())})
-    print('Built two bilingual pages with 102 entries and 19 retrospectives.')
+    render('postcard.html','The Last Page Is Yours · 2026',
+           '<a href="index.html#your-page" data-zh="← 回年卷">← Scroll</a>',
+           '', 'postcard-layout.html','postcard.js',{'LEAVES':''.join(cards)})
+    print('Built three bilingual pages with 102 entries, 19 retrospectives and a postcard studio.')
 
 if __name__ == '__main__':
     main()

@@ -179,7 +179,7 @@ html[data-season=winter] .masthead{background:linear-gradient(110deg,#fffbf0,#f4
 <li class="entry" data-month="12" data-series="48859" data-summary="0"><div class="entry-meta"><time datetime="2026-12-30">2026-12-30</time> <span data-zh="第三杯·活动">The Third Cup · Events</span></div><h3><a href="https://dev.to/thethirdcup/whos-at-your-table-come-sit-for-a-while-at-the-third-cup-399c" lang="en">Who’s at Your Table? Come Sit for a While at The Third Cup</a></h3><p data-zh="【社群活动】以虚构熟客作引子推出「谁和你同桌？」：在九个技术工作情境中选自己会先做什么，匹配六位角色之一，可下载座位卡并回帖聊最犹豫的一题。">The fictional regulars introduce a community quiz that matches readers to one of six characters based on their first moves in nine tech workplace scenarios. Readers can download a seat card and discuss the question that gave them the most pause.</p></li></ol>
 <nav id="pagination" class="issue-footer" aria-label="Search pages" data-label="结果翻页" hidden><button id="page-prev" type="button" data-zh="← 上一页">← Previous</button><span id="page-label" role="status"></span><button id="page-next" type="button" data-zh="下一页 →">Next →</button></nav></section>
 
-<footer><p data-zh="许凌峰 · 2026 年 12 月 31 日的年鉴快照。原文以 DEV 发布的英文为准。">Xu Lingfeng · A snapshot taken on December 31, 2026. Original posts on DEV are in English.</p><a href="https://dev.to/xulingfeng" data-zh="我的 DEV 主页 ↗">My DEV profile ↗</a></footer>
+<footer><p data-zh="Xu Lingfeng · 2026 年 12 月 31 日的年鉴快照。原文以 DEV 发布的英文为准。">Xu Lingfeng · A snapshot taken on December 31, 2026. Original posts on DEV are in English.</p><a href="https://dev.to/xulingfeng" data-zh="我的 DEV 主页 ↗">My DEV profile ↗</a></footer>
 </main>
 <script>
 'use strict';
@@ -189,7 +189,7 @@ const toggle = document.querySelector('#language');
 const copy = Array.from(document.querySelectorAll('[data-zh]'), el => [el, el.textContent]);
 const labels = Array.from(document.querySelectorAll('[data-label]'), el => [el, el.getAttribute('aria-label')]);
 const pictures = Array.from(document.querySelectorAll('[data-alt]'), el => [el,el.alt]);
-const localLinks = Array.from(document.querySelectorAll('a[href^="catalog.html"], a[href^="index.html"]'));
+const localLinks = Array.from(document.querySelectorAll('a[href^="catalog.html"], a[href^="index.html"], a[href^="postcard.html"]'));
 const titleEN = document.title;
 let zh = params.get('lang') === 'zh';
 let onLocale = () => {};
@@ -203,7 +203,7 @@ function remember(values) {
 }
 function setLocale(){
   root.lang = zh ? 'zh-CN' : 'en';
-  document.title = zh ? (document.querySelector('#filters') ? '文章索引 · 我在 DEV 的第一年' : '我在 DEV 的第一年 · 2026') : titleEN;
+  document.title = zh ? (document.querySelector('#memory') ? '最后一页，留给你 · 2026' : document.querySelector('#filters') ? '文章索引 · 我在 DEV 的第一年' : '我在 DEV 的第一年 · 2026') : titleEN;
   toggle.textContent = zh ? 'English' : '中文';
   toggle.lang = zh ? 'en' : 'zh-CN';
   toggle.setAttribute('aria-label',zh?'Switch to English':'切换到中文');

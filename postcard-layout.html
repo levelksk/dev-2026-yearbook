@@ -1,0 +1,23 @@
+<section id="studio" class="section">
+<p class="folio" data-zh="肆　 /　 你的二〇二六">04　/　YOUR 2026</p>
+<h1 data-zh="最后一页，留给你">The last page is yours</h1>
+<p class="intro" data-zh="选一幅画，写下一件不想忘的小事。文字只在此页处理，不会上传，也不会自动翻译。">Pick a painting and write down one moment you want to keep. Your words stay on this page. They aren’t uploaded or translated.</p>
+<noscript>Enable JavaScript to make your postcard. / 请开启 JavaScript 制作明信片。</noscript>
+<div class="desk" hidden><div class="tools">
+<fieldset><legend data-zh="一　那是什么季节？">1　Which season was it?</legend>
+<div class="choices seasons"><button type="button" data-quarter="spring" data-zh="春">Spring</button><button type="button" data-quarter="summer" data-zh="夏">Summer</button><button type="button" data-quarter="autumn" data-zh="秋">Autumn</button><button type="button" data-quarter="winter" data-zh="冬">Winter</button></div></fieldset>
+<fieldset><legend data-zh="二　挑一幅山水">2　Choose a landscape</legend>
+<div class="choices leaves">{{LEAVES}}</div>
+<p class="fine"><a id="credit" target="_blank" rel="noopener noreferrer" data-zh="查士标 ·《四季山水图册》· 查看原作 ↗">Zha Shibiao · View the museum record ↗</a><br>The Cleveland Museum of Art · CC0 · 1684</p></fieldset>
+<label for="memory" data-zh="三　你想记住什么？">3　What would you like to remember?</label>
+<textarea id="memory" rows="4" autocomplete="off" spellcheck="false" dir="auto" aria-describedby="limit"></textarea>
+<div class="under"><span id="limit" class="fine"></span><button type="button" id="erase" data-zh="清空文字">Clear text</button></div>
+<label for="poem" data-zh="四　选一句诗">4　Choose a verse</label>
+<select id="poem"></select><p id="verse-note" class="fine"></p>
+<a class="jump-card" href="#proof" data-zh="预览与下载 ↓">Preview &amp; save ↓</a>
+</div>
+<div id="proof"><div class="card-frame"><canvas id="paper" width="1200" height="1450" role="img" aria-label="Postcard preview" data-label="明信片预览"></canvas></div>
+<div class="actions"><button class="start-reading" id="save-card" type="button" disabled data-zh="保存明信片 · PNG">Save postcard · PNG</button><a href="#memory" data-zh="继续写">Edit my note</a></div>
+<p id="card-status" role="status"></p>
+<p class="fine" data-zh="下载后可以自己留着，也可以手动贴到 DEV 评论区。公开前，请检查卡片里有没有想保密的内容。刷新页面前记得保存。">Keep the PNG for yourself or attach it to a DEV comment. Check it for private details before sharing. Save before refreshing.</p>
+</div></div></section>
