@@ -49,7 +49,7 @@ def main():
         (72, '换一张工位', '十五年 QA，重新当新人', '新团队有自己的节奏。先看懂它为什么这样工作，比抢着说应该怎么做更有用。', '02', '周 · 新工作的第一篇随笔'),
         (75, '桌边闲聊', '工作时，你喝什么？', '写人物写着写着，我发现点单也能写出一个人。这次就不谈指标，问问读者工作时喝哪一杯。', '06', '杯咖啡 · 六位小说角色'),
         (90, '回到现场', '又坐下来做手测', '写过 AI 自动化，也会亲自去点一遍。一张缺陷单很短，不代表找出问题没费功夫。', 'QA', '一张缺陷单 · 一次手测'),
-        (93, '读别人的故事', '翻到自己的文章就跳过', '我从第三杯的文章列表底部开始往回读。没洗的衣服、客满的咖啡馆，这些是别人用自己的名字发表的故事。', '↗', '客稿回顾 · The Third Cup'),
+        (93, '读者来稿', '翻到自己的文章就跳过', '我从第三杯的文章列表底部开始往回读。没洗的衣服、客满的咖啡馆，这些是别人用自己的名字发表的故事。', '客', '客稿回顾 · The Third Cup'),
     ]
     tabs, pages = [], []
     for i,(n,tag,heading,desc,stamp,caption) in enumerate(months):
@@ -57,13 +57,14 @@ def main():
         when,title,url,*_ = articles[n]
         assert when[5:7] == m, (m,title)
         tally = sum(a[0][5:7] == m for a in articles.values())
-        tabs.append(f'<button type="button" data-issue="{m}" aria-controls="issue-{m}" aria-pressed="false"><b>{m}</b><span>{E(tag)}</span></button>')
+        cn = ('五','六','七','八','九','十','十一','十二')[i]
+        tabs.append(f'<button type="button" data-issue="{m}" aria-controls="issue-{m}" aria-pressed="false"><b>{cn}月</b><span>{E(tag)}</span></button>')
         pages.append(f'<article class="issue" id="issue-{m}" data-issue-page="{m}"><div class="issue-copy">'
                      f'<p class="issue-meta"><time datetime="{when}">{when.replace("-", ".")}</time> <span>{E(tag)}</span></p>'
                      f'<h3>{E(heading)}</h3><p class="issue-deck">{E(desc)}</p><div class="issue-links">'
                      f'<a class="read-primary" href="{E(url)}" title="{E(title)}">读这一篇 ↗</a>'
                      f'<a class="month-link" href="catalog.html?month={m}" data-filter-month="{m}">翻本月 {tally} 篇 →</a></div></div>'
-                     f'<div class="issue-art tone-{i}" aria-hidden="true"><span>VOL. 01 / 2026</span><strong>{E(stamp)}</strong><span>{E(caption)}</span></div></article>')
+                     f'<div class="issue-art tone-{i}"><span>{cn}月记</span><strong>{E(stamp)}</strong><span>{E(caption)}</span></div></article>')
 
     series = {40565:'AI, Ego & Regret', 41202:'AI, Ego & the 36 Stratagems', 47249:'The Third Cup', 48859:'The Third Cup Events', 48409:'AI, Ego & The Art of War', 0:'未归入系列'}
     def options(items):
@@ -77,6 +78,7 @@ def main():
                 f'<h3><a href="{E(url)}">{E(title)}</a></h3><p>{E(note)}</p></li>')
 
     substitutions = {
+        '{{WINDOW}}': (ROOT / 'window.svg').read_text(encoding='utf-8'),
         '{{DESIGN}}': (ROOT / 'edition.css').read_text(encoding='utf-8'),
         '{{ISSUE_JS}}': (ROOT / 'issue.js').read_text(encoding='utf-8'),
         '{{ISSUE_TABS}}': ''.join(tabs),
