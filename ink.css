@@ -4,13 +4,17 @@
 .ink-switch i:before{content:'';border-radius:50%;width:12px;height:12px;background:#fffcf4}
 .ink-switch[aria-pressed=true] i{background:#356254;justify-content:flex-end}
 .cafe-scene,.enlarge{position:relative;isolation:isolate}
+.cafe-door figcaption{position:relative;z-index:2;margin-top:0}
+.season-picker button{position:relative;pointer-events:auto}
+.season-picker button>*{pointer-events:none}
+.issue-stage .issue::before,.issue-stage .issue::after{z-index:3;pointer-events:none}
 .enlarge span[aria-hidden]{z-index:2}
 .issue-nav button{transition:none}
 .ink-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:multiply}
 .ink-field.wash{mix-blend-mode:normal}
 .issue-nav button[aria-pressed=true]:before{content:'';position:absolute;bottom:6px;left:12%;width:76%;height:4px;background:#ffe6ab;opacity:.88;clip-path:polygon(0 60%,4% 34%,21% 18%,40% 31%,53% 6%,76% 17%,98% 43%,90% 55%,100% 70%,53% 73%,28% 100%,39% 73%,6% 88%);transform-origin:left}
 @media(prefers-reduced-motion:no-preference){
-  html[data-ink=on] .issue-stage.rolled:not(.unfurled):not(.interacted):not(:focus-within):not(.opened){clip-path:inset(-16px 46%)}
+  html[data-ink=on] .issue-stage.rolled:not(.unfurled):not(.interacted):not(:focus-within):not(.opened){opacity:0}
  html:not([data-ink=off]) .issue-nav button[aria-pressed=true]:before{animation:brush-mark .42s cubic-bezier(.16,.75,.25,1) both}
  @keyframes brush-mark{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
@@ -26,20 +30,22 @@ html[data-ink=off] #window-art *,html[data-ink=off] .issue-copy{animation:none!i
   html[data-ink=on] .door-sign{animation:sign-ink 1.25s .1s both}
   html[data-ink=on].intro-done .cover :is(.folio,h1,.deck,.cafe-scene,.couplet,.door-sign){animation:none}
   html[data-ink=on] .rolled.unfurled:not(.issue-stage){animation:ink-rise 1.3s cubic-bezier(.21,.56,.26,1) both}
-  html[data-ink=on] .issue-stage.unfurled{animation:scroll-paper 2.2s cubic-bezier(.26,.08,.18,1) backwards}
-  html[data-ink=on] .issue-stage.unfurled .issue:before{animation:left-roller 2.2s cubic-bezier(.26,.08,.18,1) backwards}
-  html[data-ink=on] .issue-stage.unfurled .issue:after{animation:right-roller 2.2s cubic-bezier(.26,.08,.18,1) backwards}
-  html[data-ink=on] .issue-stage .issue-copy{animation:ink-rise 1.05s ease-out backwards}
+  .issue-stage{--roll-time:2.2s;--roll-ease:cubic-bezier(.26,.08,.18,1)}
+  html[data-ink=on] .issue-stage.unfurled:not(.interacted):not(:focus-within) .issue{animation:scroll-paper var(--roll-time) var(--roll-ease) backwards}
+  html[data-ink=on] .issue-stage.unfurled:not(.interacted):not(:focus-within) .issue:before{animation:left-roller var(--roll-time) var(--roll-ease) backwards}
+  html[data-ink=on] .issue-stage.unfurled:not(.interacted):not(:focus-within) .issue:after{animation:right-roller var(--roll-time) var(--roll-ease) backwards}
+  html[data-ink=on] .issue-stage.unfurled:not(.interacted):not(:focus-within) :is(.issue-copy,.leaf figcaption,.enlarge span[aria-hidden]){animation:write-on-paper .64s var(--roll-time) ease-out backwards}
+  html[data-ink=on] .issue-stage .issue-copy{animation:none}
+  html[data-ink=on] .issue-stage .issue.month-turn .issue-copy{animation:ink-rise 1.05s ease-out backwards}
   html[data-ink=on] .issue-nav button[aria-pressed=true]:before{animation-duration:1.15s}
-  html[data-ink=on] .issue-stage:focus-within,html[data-ink=on] .issue-stage.interacted,
-  html[data-ink=on] .issue-stage:is(.interacted,:focus-within) .issue:before,
-  html[data-ink=on] .issue-stage:is(.interacted,:focus-within) .issue:after{animation:none}
+  html[data-ink=on] .issue-stage:focus-within .issue-copy{animation:none}
   @keyframes open-window{from{clip-path:inset(0 48%);opacity:.38}to{clip-path:inset(0);opacity:1}}
   @keyframes hang-paper{from{clip-path:inset(0 0 98%);transform:translateY(-10px)}to{clip-path:inset(-10px);transform:translateY(0)}}
   @keyframes read-across{from{clip-path:inset(-10% 96% -10% -5%)}to{clip-path:inset(-10% -5%)}}
   @keyframes sign-ink{from{opacity:.22}to{opacity:1}}
   @keyframes ink-rise{from{opacity:.4;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-  @keyframes scroll-paper{from{clip-path:inset(-16px 46%)}to{clip-path:inset(-16px -8px)}}
-  @keyframes left-roller{from{left:46%}to{left:-9px}}
-  @keyframes right-roller{from{right:46%}to{right:-9px}}
+  @keyframes write-on-paper{from{opacity:0}to{opacity:1}}
+  @keyframes scroll-paper{from{clip-path:inset(-16px calc(50% - 18px))}to{clip-path:inset(-16px -11px)}}
+  @keyframes left-roller{from{left:calc(50% - 17px)}to{left:-9px}}
+  @keyframes right-roller{from{right:calc(50% - 17px)}to{right:-9px}}
 }

@@ -15,7 +15,7 @@ const ink = (() => {
   function sync(){
     if(root.dataset.ink){
       root.classList.add('intro-done');
-      document.querySelector('.issue-stage').classList.add('opened');
+      document.querySelector('.issue-stage').classList.add('opened','interacted');
     }
     clear();root.dataset.ink=allowed()?'on':'off';
     control.hidden=media.matches;
@@ -63,13 +63,19 @@ const ink = (() => {
   }
   // Unroll only on the first encounter, not on every scroll back up.
   if(allowed() && typeof IntersectionObserver==='function'){
+    const stage=document.querySelector('.issue-stage');
+    // Focus or an explicit gesture takes precedence over the opening sequence.
+    const skipOpening=()=>stage.classList.add('interacted');
+    stage.addEventListener('focusin',skipOpening);
+    stage.addEventListener('pointerdown',skipOpening);
+    stage.addEventListener('animationend',e=>{if(e.animationName==='write-on-paper')skipOpening();});
     const observer=new IntersectionObserver(entries=>{
       for(const entry of entries){
         if(!entry.isIntersecting)continue;
         observer.unobserve(entry.target);
         if(allowed()){
           entry.target.classList.add('unfurled','opened');
-          setTimeout(()=>entry.target.classList.remove('unfurled'),2300);
+          if(entry.target!==stage)setTimeout(()=>entry.target.classList.remove('unfurled'),2300);
         }
       }
     },{threshold:.08});

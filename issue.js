@@ -40,6 +40,7 @@ if (issueButtons.length && issueButtons.length === issues.length) {
     root.dataset.season = seasons[selected];
     if (issueFooter.hidden===false && selected!==oldIndex) {
       stage.classList?.add('interacted');
+      issues[selected].classList?.add('month-turn');
       ink.turn(issues[selected],issues[oldIndex],selected,selected<oldIndex);
     }
     weatherButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.weather===seasons[selected])));
