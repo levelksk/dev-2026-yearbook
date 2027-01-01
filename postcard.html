@@ -112,7 +112,7 @@ html[data-season=winter] .masthead{background:linear-gradient(110deg,#fffbf0,#f4
 <div id="proof"><p id="proof-error" class="error"></p><div class="card-frame"><canvas id="paper" width="1200" height="1450" role="img" aria-label="Postcard preview" data-label="明信片预览"></canvas></div>
 <div class="actions"><button class="start-reading" id="save-card" type="button" disabled data-zh="保存明信片 · PNG">Save postcard · PNG</button><a href="#memory" data-zh="继续写">Edit my note</a></div>
 <button id="show-png" class="alt-save" type="button" disabled data-zh="打开 PNG，长按保存">Open PNG to save by touch</button>
-<dialog id="png-viewer" aria-labelledby="save-help"><form method="dialog"><button data-zh="关闭 ×">Close ×</button></form><p id="save-help" data-zh="长按图片或右键另存；若浏览器不支持，请使用下载按钮。">Press and hold or right-click the image to save it. If your browser doesn’t offer this, use the download button.</p><img id="png-image" alt="Your postcard" data-alt="你的明信片"></dialog>
+<dialog id="png-viewer" aria-labelledby="save-help"><form method="dialog"><button data-zh="关闭 ×">Close ×</button></form><p id="save-help" data-zh="长按图片或右键另存；若浏览器不支持，请使用下载按钮。">Press and hold or right-click the image to save it. If your browser doesn't offer this, use the download button.</p><img id="png-image" alt="Your postcard" data-alt="你的明信片"></dialog>
 <p id="card-status" role="status"></p>
 <p class="fine" data-zh="下载后可以自己留着，也可以手动贴到 DEV 评论区。公开前，请检查卡片里有没有想保密的内容。刷新页面前记得保存。">Keep the PNG for yourself or attach it to a DEV comment. Check it for private details before sharing. Save before refreshing.</p>
 </div></div></section>
@@ -325,7 +325,7 @@ save.addEventListener('click',()=>{
   try{
     a.href=canvas.toDataURL('image/png');if(!a.href.startsWith('data:image/png;'))throw Error();
     document.body.append(a);a.click();a.remove();
-    statusLine.textContent=text('Download requested. If it didn’t save, choose “Open PNG” below the download button.','已请求下载。如果没有保存，请点「打开 PNG，长按保存」。');
+    statusLine.textContent=text("Download requested. If it didn't save, choose “Open PNG” below the download button.",'已请求下载。如果没有保存，请点「打开 PNG，长按保存」。');
   }catch{statusLine.textContent=text('Image export failed. Try another browser.','图片导出失败，请尝试其他浏览器。');}
 });
 onLocale=refresh;setLocale();document.querySelector('.desk').hidden=false;

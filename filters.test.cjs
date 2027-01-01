@@ -6,6 +6,8 @@ const vm = require('node:vm');
 const page = readFileSync(join(__dirname,'index.html'),'utf8');
 const catalog = readFileSync(join(__dirname,'catalog.html'),'utf8');
 const postcard = readFileSync(join(__dirname,'postcard.html'),'utf8');
+assert(page.includes("café's posts and skipped every one I'd written myself."));
+for(const html of [page,catalog,postcard])assert.doesNotMatch(html,/[A-Za-zé][‘’]\s*[A-Za-z]/u);
 for(const html of [page,catalog,postcard])assert.match(html,/<footer><p data-zh="Xu Lingfeng · /);
 assert.match(page,/data-zh="Xu Lingfeng · 二〇二六年卷"/);
 assert(page.includes('href="postcard.html?season=winter"') && page.includes('id="your-page"'));

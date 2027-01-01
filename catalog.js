@@ -6,7 +6,7 @@ const summaries = document.querySelector('#summaries');
 const count = document.querySelector('#count');
 const empty = document.querySelector('#empty');
 const entries = Array.from(document.querySelectorAll('.entry'));
-const normalize = text => text.normalize('NFKC').toLowerCase().trim();
+const normalize = text => text.normalize('NFKC').replace(/[‘’]/g,"'").toLowerCase().trim();
 const haystacks = entries.map(entry => normalize(entry.textContent+' '+Array.from(entry.querySelectorAll('[data-zh]'),el=>el.dataset.zh).join(' ')));
 const pagination = document.querySelector('#pagination');
 const pagePrev = document.querySelector('#page-prev');

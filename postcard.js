@@ -166,7 +166,7 @@ save.addEventListener('click',()=>{
   try{
     a.href=canvas.toDataURL('image/png');if(!a.href.startsWith('data:image/png;'))throw Error();
     document.body.append(a);a.click();a.remove();
-    statusLine.textContent=text('Download requested. If it didn’t save, choose “Open PNG” below the download button.','已请求下载。如果没有保存，请点「打开 PNG，长按保存」。');
+    statusLine.textContent=text("Download requested. If it didn't save, choose “Open PNG” below the download button.",'已请求下载。如果没有保存，请点「打开 PNG，长按保存」。');
   }catch{statusLine.textContent=text('Image export failed. Try another browser.','图片导出失败，请尝试其他浏览器。');}
 });
 onLocale=refresh;setLocale();document.querySelector('.desk').hidden=false;

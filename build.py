@@ -133,6 +133,10 @@ def main():
             data['DESIGN']+='\n'+load('postcard.css')
         for key, value in data.items():
             page = page.replace('{{'+key+'}}', value)
+        # Some CJK fonts give a curly apostrophe a full character's advance.
+        # Normalize Latin contractions in markup only, never code or reader input.
+        markup, tag, script = page.partition('<script>')
+        page = re.sub(r'(?<=[A-Za-zÀ-ÖØ-öø-ÿ])[‘’](?=[a-zA-Z])|(?<=s)’(?=\s)', "'", markup) + tag + script
         assert not re.search(r'\{\{[A-Z_]+\}\}',page)
         (ROOT/file).write_text(page,encoding='utf-8')
     render('index.html','My First Year on DEV · 2026',
